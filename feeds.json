@@ -1,277 +1,546 @@
 {
-  "_note": "Edit this file to add or remove sources. 'enabled': false skips a feed. 'status' is only a reminder of what was checked; the Sources panel on the site shows what actually worked on the last run.",
-  "cities": [
-    "Phoenix",
-    "Mesa",
-    "Chandler",
-    "Gilbert",
-    "Scottsdale",
-    "Tempe",
-    "Glendale",
-    "Peoria",
-    "Surprise",
-    "Goodyear",
-    "Avondale",
-    "Buckeye",
-    "Queen Creek",
-    "Fountain Hills",
-    "Paradise Valley",
-    "El Mirage",
-    "Litchfield Park",
-    "Tolleson",
-    "Cave Creek",
-    "Carefree",
-    "Youngtown",
-    "Guadalupe",
-    "Sun City West",
-    "Sun City",
-    "Laveen"
-  ],
-  "breaking_words": [
-    "shooting",
-    "shot",
-    "killed",
-    "dead",
-    "death",
-    "homicide",
-    "murder",
-    "crash",
-    "collision",
-    "fire",
-    "wildfire",
-    "evacuat",
-    "explosion",
-    "standoff",
-    "barricade",
-    "missing",
-    "amber alert",
-    "arrest",
-    "stabbing",
-    "flood",
-    "closure",
-    "closed",
-    "outage",
-    "storm",
-    "drowning",
-    "rescue"
-  ],
-  "feeds": [
-    {
-      "id": "phx-gov",
-      "name": "City of Phoenix Newsroom",
-      "url": "https://www.phoenix.gov/newsroom/feed.xml",
-      "group": "Official",
-      "city": "Phoenix",
-      "enabled": true,
-      "status": "working when checked Nov 24, 2026"
-    },
-    {
-      "id": "reddit-phoenix",
-      "name": "r/phoenix",
-      "url": "https://www.reddit.com/r/phoenix/.rss",
-      "group": "Reddit",
-      "enabled": false,
-      "status": "blocked from GitHub servers (404/429)"
-    },
-    {
-      "id": "reddit-arizona",
-      "name": "r/arizona",
-      "url": "https://www.reddit.com/r/arizona/.rss",
-      "group": "Reddit",
-      "enabled": false,
-      "status": "blocked from GitHub servers (404/429)"
-    },
-    {
-      "id": "gn-phoenix",
-      "name": "Google News: Phoenix",
-      "url": "https://news.google.com/rss/search?q=Phoenix+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Phoenix",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-mesa",
-      "name": "Google News: Mesa",
-      "url": "https://news.google.com/rss/search?q=Mesa+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Mesa",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-chandler",
-      "name": "Google News: Chandler",
-      "url": "https://news.google.com/rss/search?q=Chandler+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Chandler",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-gilbert",
-      "name": "Google News: Gilbert",
-      "url": "https://news.google.com/rss/search?q=Gilbert+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Gilbert",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-scottsdale",
-      "name": "Google News: Scottsdale",
-      "url": "https://news.google.com/rss/search?q=Scottsdale+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Scottsdale",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-tempe",
-      "name": "Google News: Tempe",
-      "url": "https://news.google.com/rss/search?q=Tempe+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Tempe",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-glendale",
-      "name": "Google News: Glendale",
-      "url": "https://news.google.com/rss/search?q=%22Glendale+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Glendale",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-peoria",
-      "name": "Google News: Peoria",
-      "url": "https://news.google.com/rss/search?q=%22Peoria+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Peoria",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-surprise",
-      "name": "Google News: Surprise",
-      "url": "https://news.google.com/rss/search?q=%22Surprise+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Surprise",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-goodyear",
-      "name": "Google News: Goodyear",
-      "url": "https://news.google.com/rss/search?q=%22Goodyear+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Goodyear",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-avondale",
-      "name": "Google News: Avondale",
-      "url": "https://news.google.com/rss/search?q=%22Avondale+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Avondale",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-buckeye",
-      "name": "Google News: Buckeye",
-      "url": "https://news.google.com/rss/search?q=%22Buckeye+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Buckeye",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-queen-creek",
-      "name": "Google News: Queen Creek",
-      "url": "https://news.google.com/rss/search?q=%22Queen+Creek%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Queen Creek",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-fountain-hills",
-      "name": "Google News: Fountain Hills",
-      "url": "https://news.google.com/rss/search?q=%22Fountain+Hills%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Fountain Hills",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-paradise-valley",
-      "name": "Google News: Paradise Valley",
-      "url": "https://news.google.com/rss/search?q=%22Paradise+Valley%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Paradise Valley",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-sun-city",
-      "name": "Google News: Sun City",
-      "url": "https://news.google.com/rss/search?q=%22Sun+City%22+OR+%22Sun+City+West%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "city": "Sun City",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-west-valley",
-      "name": "Google News: West Valley small towns",
-      "url": "https://news.google.com/rss/search?q=%22El+Mirage%22+OR+Tolleson+OR+%22Litchfield+Park%22+OR+Youngtown+OR+Guadalupe+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "gn-north-valley",
-      "name": "Google News: Cave Creek, Carefree, Anthem, Laveen",
-      "url": "https://news.google.com/rss/search?q=%22Cave+Creek%22+OR+Carefree+OR+Anthem+OR+Laveen+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "open-0",
-      "name": "Google News: Openings, restaurants",
-      "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "open-1",
-      "name": "Google News: Openings, bars and breweries",
-      "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "open-2",
-      "name": "Google News: Openings, stores and retail",
-      "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "enabled": true,
-      "status": "untested"
-    },
-    {
-      "id": "open-3",
-      "name": "Google News: Openings, buildings and development",
-      "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
-      "group": "News search",
-      "enabled": true,
-      "status": "untested"
-    }
-  ]
+ "_note": "Edit this file to add or remove sources. 'enabled': false skips a feed. 'status' is only a reminder of what was checked; the Sources panel on the site shows what actually worked on the last run.",
+ "cities": [
+  "Phoenix",
+  "Mesa",
+  "Chandler",
+  "Gilbert",
+  "Scottsdale",
+  "Tempe",
+  "Glendale",
+  "Peoria",
+  "Surprise",
+  "Goodyear",
+  "Avondale",
+  "Buckeye",
+  "Queen Creek",
+  "Fountain Hills",
+  "Paradise Valley",
+  "El Mirage",
+  "Litchfield Park",
+  "Tolleson",
+  "Cave Creek",
+  "Carefree",
+  "Youngtown",
+  "Guadalupe",
+  "Sun City West",
+  "Sun City",
+  "Laveen"
+ ],
+ "breaking_words": [
+  "shooting",
+  "shot",
+  "killed",
+  "dead",
+  "death",
+  "homicide",
+  "murder",
+  "crash",
+  "collision",
+  "fire",
+  "wildfire",
+  "evacuat",
+  "explosion",
+  "standoff",
+  "barricade",
+  "missing",
+  "amber alert",
+  "arrest",
+  "stabbing",
+  "flood",
+  "closure",
+  "closed",
+  "outage",
+  "storm",
+  "drowning",
+  "rescue"
+ ],
+ "feeds": [
+  {
+   "id": "phx-gov",
+   "name": "City of Phoenix Newsroom",
+   "url": "https://www.phoenix.gov/newsroom/feed.xml",
+   "group": "Official",
+   "city": "Phoenix",
+   "enabled": true,
+   "status": "working when checked Nov 24, 2026"
+  },
+  {
+   "id": "reddit-phoenix",
+   "name": "r/phoenix",
+   "url": "https://www.reddit.com/r/phoenix/.rss",
+   "group": "Reddit",
+   "enabled": false,
+   "status": "blocked from GitHub servers (404/429)"
+  },
+  {
+   "id": "reddit-arizona",
+   "name": "r/arizona",
+   "url": "https://www.reddit.com/r/arizona/.rss",
+   "group": "Reddit",
+   "enabled": false,
+   "status": "blocked from GitHub servers (404/429)"
+  },
+  {
+   "id": "gn-phoenix",
+   "name": "Google News: Phoenix",
+   "url": "https://news.google.com/rss/search?q=Phoenix+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Phoenix",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-mesa",
+   "name": "Google News: Mesa",
+   "url": "https://news.google.com/rss/search?q=Mesa+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Mesa",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-chandler",
+   "name": "Google News: Chandler",
+   "url": "https://news.google.com/rss/search?q=Chandler+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Chandler",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-gilbert",
+   "name": "Google News: Gilbert",
+   "url": "https://news.google.com/rss/search?q=Gilbert+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Gilbert",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-scottsdale",
+   "name": "Google News: Scottsdale",
+   "url": "https://news.google.com/rss/search?q=Scottsdale+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Scottsdale",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-tempe",
+   "name": "Google News: Tempe",
+   "url": "https://news.google.com/rss/search?q=Tempe+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Tempe",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-glendale",
+   "name": "Google News: Glendale",
+   "url": "https://news.google.com/rss/search?q=%22Glendale+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Glendale",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-peoria",
+   "name": "Google News: Peoria",
+   "url": "https://news.google.com/rss/search?q=%22Peoria+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Peoria",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-surprise",
+   "name": "Google News: Surprise",
+   "url": "https://news.google.com/rss/search?q=%22Surprise+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Surprise",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-goodyear",
+   "name": "Google News: Goodyear",
+   "url": "https://news.google.com/rss/search?q=%22Goodyear+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Goodyear",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-avondale",
+   "name": "Google News: Avondale",
+   "url": "https://news.google.com/rss/search?q=%22Avondale+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Avondale",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-buckeye",
+   "name": "Google News: Buckeye",
+   "url": "https://news.google.com/rss/search?q=%22Buckeye+Arizona%22+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Buckeye",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-queen-creek",
+   "name": "Google News: Queen Creek",
+   "url": "https://news.google.com/rss/search?q=%22Queen+Creek%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Queen Creek",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-fountain-hills",
+   "name": "Google News: Fountain Hills",
+   "url": "https://news.google.com/rss/search?q=%22Fountain+Hills%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Fountain Hills",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-paradise-valley",
+   "name": "Google News: Paradise Valley",
+   "url": "https://news.google.com/rss/search?q=%22Paradise+Valley%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Paradise Valley",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-sun-city",
+   "name": "Google News: Sun City",
+   "url": "https://news.google.com/rss/search?q=%22Sun+City%22+OR+%22Sun+City+West%22+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "city": "Sun City",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-west-valley",
+   "name": "Google News: West Valley small towns",
+   "url": "https://news.google.com/rss/search?q=%22El+Mirage%22+OR+Tolleson+OR+%22Litchfield+Park%22+OR+Youngtown+OR+Guadalupe+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "gn-north-valley",
+   "name": "Google News: Cave Creek, Carefree, Anthem, Laveen",
+   "url": "https://news.google.com/rss/search?q=%22Cave+Creek%22+OR+Carefree+OR+Anthem+OR+Laveen+Arizona+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-0",
+   "name": "Google News: Openings, restaurants",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1",
+   "name": "Google News: Openings, bars and breweries",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2",
+   "name": "Google News: Openings, stores and retail",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3",
+   "name": "Google News: Openings, buildings and development",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-12news",
+   "name": "Outlet: 12News",
+   "url": "https://news.google.com/rss/search?q=site%3A12news.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-abc15",
+   "name": "Outlet: ABC15",
+   "url": "https://news.google.com/rss/search?q=site%3Aabc15.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-azfamily",
+   "name": "Outlet: AZ Family",
+   "url": "https://news.google.com/rss/search?q=site%3Aazfamily.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-fox10",
+   "name": "Outlet: FOX 10 Phoenix",
+   "url": "https://news.google.com/rss/search?q=site%3Afox10phoenix.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-ktar",
+   "name": "Outlet: KTAR",
+   "url": "https://news.google.com/rss/search?q=site%3Aktar.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-kjzz",
+   "name": "Outlet: KJZZ",
+   "url": "https://news.google.com/rss/search?q=site%3Akjzz.org+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-azcentral",
+   "name": "Outlet: AZ Central",
+   "url": "https://news.google.com/rss/search?q=site%3Aazcentral.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-newtimes",
+   "name": "Outlet: Phoenix New Times",
+   "url": "https://news.google.com/rss/search?q=site%3Aphoenixnewtimes.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-pbj",
+   "name": "Outlet: Phoenix Business Journal",
+   "url": "https://news.google.com/rss/search?q=site%3Abizjournals.com%2Fphoenix+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-azmirror",
+   "name": "Outlet: Arizona Mirror",
+   "url": "https://news.google.com/rss/search?q=site%3Aazmirror.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "site-cronkite",
+   "name": "Outlet: Cronkite News",
+   "url": "https://news.google.com/rss/search?q=site%3Acronkitenews.azpbs.org+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "site-axios",
+   "name": "Outlet: Axios Phoenix",
+   "url": "https://news.google.com/rss/search?q=site%3Aaxios.com%2Flocal%2Fphoenix+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-captimes",
+   "name": "Outlet: Arizona Capitol Times",
+   "url": "https://news.google.com/rss/search?q=site%3Aazcapitoltimes.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "site-evt",
+   "name": "Outlet: East Valley Tribune",
+   "url": "https://news.google.com/rss/search?q=site%3Aeastvalleytribune.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-yourvalley",
+   "name": "Outlet: YourValley (Sun City, Scottsdale, West Valley papers)",
+   "url": "https://news.google.com/rss/search?q=site%3Ayourvalley.net+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-teams",
+   "name": "Topic: Valley sports teams",
+   "url": "https://news.google.com/rss/search?q=%28%22Phoenix+Suns%22+OR+%22Phoenix+Mercury%22+OR+%22Arizona+Cardinals%22+OR+%22Arizona+Diamondbacks%22+OR+%22Sun+Devils%22+OR+%22Phoenix+Rising%22+OR+%22Arizona+Rattlers%22%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-skyharbor",
+   "name": "Topic: Sky Harbor airport",
+   "url": "https://news.google.com/rss/search?q=%22Sky+Harbor%22+airport+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-transit",
+   "name": "Topic: Transit and freeways",
+   "url": "https://news.google.com/rss/search?q=%28%22Valley+Metro%22+OR+%22light+rail%22+OR+%22I-10%22+OR+%22I-17%22+OR+%22Loop+101%22+OR+%22Loop+202%22+OR+%22SR+51%22+OR+ADOT%29+%28Phoenix+OR+Valley+OR+Maricopa%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-utilities",
+   "name": "Topic: APS and SRP",
+   "url": "https://news.google.com/rss/search?q=%28APS+OR+SRP+OR+%22Arizona+Public+Service%22+OR+%22Salt+River+Project%22%29+%28outage+OR+rates+OR+power+OR+customers%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-weather",
+   "name": "Topic: Weather and air quality",
+   "url": "https://news.google.com/rss/search?q=%28%22National+Weather+Service%22+OR+%22extreme+heat%22+OR+monsoon+OR+%22dust+storm%22+OR+%22air+quality%22+OR+%22heat+warning%22%29+Phoenix+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-housing",
+   "name": "Topic: Housing and rent",
+   "url": "https://news.google.com/rss/search?q=%28housing+OR+rent+OR+%22home+prices%22+OR+%22real+estate%22+OR+mortgage%29+%28Phoenix+OR+Maricopa+OR+%22the+Valley%22%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-schools",
+   "name": "Topic: Schools and universities",
+   "url": "https://news.google.com/rss/search?q=%28ASU+OR+%22Grand+Canyon+University%22+OR+%22Maricopa+Community+Colleges%22+OR+%22school+district%22+OR+%22Mesa+Public+Schools%22+OR+%22Chandler+Unified%22%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-events",
+   "name": "Topic: Events and things to do",
+   "url": "https://news.google.com/rss/search?q=%28festival+OR+concert+OR+%22things+to+do%22+OR+%22Phoenix+Open%22+OR+%22Fiesta+Bowl%22+OR+%22pop-up%22%29+%28Phoenix+OR+Scottsdale+OR+Tempe+OR+Mesa%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-food",
+   "name": "Topic: Food and restaurants",
+   "url": "https://news.google.com/rss/search?q=%28%22restaurant+review%22+OR+%22best+restaurants%22+OR+%22James+Beard%22+OR+%22food+critic%22+OR+chef%29+%28Phoenix+OR+Scottsdale+OR+Tempe+OR+Mesa+OR+Gilbert%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-water",
+   "name": "Topic: Water and drought",
+   "url": "https://news.google.com/rss/search?q=%28%22Colorado+River%22+OR+drought+OR+%22Lake+Mead%22+OR+groundwater+OR+%22water+shortage%22%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-border",
+   "name": "Topic: Border and immigration",
+   "url": "https://news.google.com/rss/search?q=%28border+OR+immigration+OR+%22Border+Patrol%22+OR+ICE%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-tech",
+   "name": "Topic: Tech and jobs",
+   "url": "https://news.google.com/rss/search?q=%28TSMC+OR+Intel+OR+Waymo+OR+%22data+center%22+OR+semiconductor+OR+layoffs+OR+hiring%29+%28Phoenix+OR+Chandler+OR+Arizona%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "statewide": true
+  },
+  {
+   "id": "topic-alerts",
+   "name": "Topic: Missing persons and alerts",
+   "url": "https://news.google.com/rss/search?q=%28%22Silver+Alert%22+OR+%22Amber+Alert%22+OR+%22missing+person%22+OR+%22missing+child%22+OR+%22missing+woman%22+OR+%22missing+man%22%29+%28Phoenix+OR+Mesa+OR+Tempe+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Glendale%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "off-police",
+   "name": "Official: Police departments",
+   "url": "https://news.google.com/rss/search?q=%28%22Phoenix+Police%22+OR+%22Mesa+Police%22+OR+%22Tempe+Police%22+OR+%22Chandler+Police%22+OR+%22Scottsdale+Police%22+OR+%22Gilbert+Police%22+OR+%22Glendale+Police%22+OR+%22Peoria+Police%22+OR+%22Maricopa+County+Sheriff%22%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "off-fire",
+   "name": "Official: Fire departments",
+   "url": "https://news.google.com/rss/search?q=%28%22Phoenix+Fire%22+OR+%22Mesa+Fire%22+OR+%22Tempe+Fire%22+OR+%22Chandler+Fire%22+OR+%22Scottsdale+Fire%22+OR+%22Gilbert+Fire%22+OR+%22Glendale+Fire%22+OR+%22Rural+Metro%22%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "off-cities",
+   "name": "Official: City announcements",
+   "url": "https://news.google.com/rss/search?q=%28%22City+of+Mesa%22+OR+%22City+of+Tempe%22+OR+%22City+of+Chandler%22+OR+%22City+of+Scottsdale%22+OR+%22Town+of+Gilbert%22+OR+%22City+of+Glendale%22+OR+%22City+of+Peoria%22+OR+%22City+of+Surprise%22%29+%28announces+OR+announced+OR+%22city+council%22+OR+project+OR+plan%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "off-county",
+   "name": "Official: Maricopa County and ADOT",
+   "url": "https://news.google.com/rss/search?q=%28%22Maricopa+County%22+OR+ADOT%29+%28announces+OR+announced+OR+closure+OR+%22traffic+alert%22+OR+supervisors%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "enabled": true,
+   "status": "untested"
+  }
+ ]
 }

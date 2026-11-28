@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FEEDS_PATH = ROOT / "feeds.json"
 OUT_PATH = ROOT / "data" / "items.json"
 KEEP_DAYS = 7
-MAX_ITEMS = 800
+MAX_ITEMS = 1200
 UA = "Mozilla/5.0 (compatible; valleyofaz-reader/1.0)"
 
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -319,7 +319,7 @@ def main():
             if not title or not link:
                 continue
             source = feed["name"]
-            if feed["id"].startswith("gn-"):
+            if feed["id"].startswith(("gn-", "open-", "site-", "topic-", "off-")):
                 title, outlet = split_google_source(title)
                 source = outlet or "Google News"
             summary = clean(raw["summary"])
@@ -333,6 +333,8 @@ def main():
             item_id = hashlib.sha1(link.encode()).hexdigest()[:16]
             blob = title + " " + summary
             cities_found = tag_cities(blob, matchers, feed.get("city"))
+            if not cities_found and feed.get("statewide"):
+                cities_found = ["Arizona"]  # statewide topics and outlets stay even with no Valley city named
             if not cities_found:
                 continue  # broad searches pick up unrelated stories; keep only ones naming a Valley city
             collected[item_id] = {
