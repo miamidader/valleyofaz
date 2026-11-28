@@ -1,5 +1,20 @@
 {
- "date": "11-27",
- "label": "Nov 27",
- "items": []
+ "date": "11-28",
+ "label": "Nov 28",
+ "items": [
+  {
+   "kind": "event",
+   "year": 2012,
+   "text": "A Fountain Hills ticket wins the $587.5 million Powerball jackpot, then the second-largest in U.S. history.",
+   "title": "Christian Science Monitor; GlobeNewswire",
+   "url": "https://www.csmonitor.com/USA/2012/1129/Powerball-winners-Arizona-and-Missouri-share-587.5-million-jackpot"
+  },
+  {
+   "kind": "event",
+   "year": 1895,
+   "text": "The first American automobile race takes place over the 54 miles from Chicago's Jackson Park to Evanston, Illinois. Frank Duryea wins in approximately 10 hours.",
+   "title": "Jackson Park (Chicago)",
+   "url": "https://en.wikipedia.org/wiki/Jackson_Park_(Chicago)"
+  }
+ ]
 }
