@@ -199,7 +199,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v13"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v14"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -264,7 +264,7 @@ function skDraw(){
   var w=rs.reduce(function(a,r){return a+wd(r,size)},0),ds=0;
   if(/[,;]/.test(t)){ctx.font=size+"px "+P;ds=ctx.measureText(",").actualBoundingBoxDescent||size*0.2}
   return{rs:rs,size:size,h:h,x:M+(tw-w)/2,desc:Math.max(0,ds)}});
- var pad=8,gaps=rows.map(function(){return G}),bot=rows.length&&rows[rows.length-1].desc?Math.ceil(rows[rows.length-1].desc)+4:pad;
+ var pad=8,gaps=rows.map(function(r){return r.desc?Math.max(G,Math.ceil(r.desc)+6):G}),bot=rows.length&&rows[rows.length-1].desc?Math.ceil(rows[rows.length-1].desc)+4:pad;
  var H=Math.max(40,Math.ceil(pad+rows.reduce(function(a,r){return a+r.h},0)+gaps.slice(0,Math.max(0,rows.length-1)).reduce(function(a,g){return a+g},0)+bot));
  cv.width=W;cv.height=H;ctx.clearRect(0,0,W,H);ctx.fillStyle="#ffffff";ctx.textBaseline="alphabetic";
  var y=pad;rows.forEach(function(r,ri){var x=r.x;r.rs.forEach(function(q){var w=wd(q,r.size);
