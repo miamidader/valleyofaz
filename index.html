@@ -199,7 +199,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v9"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v10"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -261,14 +261,17 @@ function skDraw(){
  function runs(t){return t.split(/([0-9$%#&@+]+)/).filter(Boolean).map(function(q){return{t:q,d:/^[0-9$%#&@+]+$/.test(q)}})}
  function wd(r,size){if(r.d){ctx.font=size*k+"px "+A;return ctx.measureText(r.t).width*NW}ctx.font=size+"px "+P;return ctx.measureText(r.t).width}
  var rows=ls.map(function(t){var rs=runs(t),tot=rs.reduce(function(a,r){return a+wd(r,100)},0),size=100*tw/tot,h=capR*size;if(h>MX){size=MX/capR;h=MX}
-  var w=rs.reduce(function(a,r){return a+wd(r,size)},0);return{rs:rs,size:size,h:h,x:M+(tw-w)/2}});
- var pad=8,H=Math.max(40,Math.ceil(rows.reduce(function(a,r){return a+r.h},0)+G*Math.max(0,rows.length-1)+pad*2));
+  var w=rs.reduce(function(a,r){return a+wd(r,size)},0),ds=0;
+  rs.forEach(function(q){if(!q.d){ctx.font=size+"px "+P;ds=Math.max(ds,ctx.measureText(q.t).actualBoundingBoxDescent||0)}});
+  return{rs:rs,size:size,h:h,x:M+(tw-w)/2,desc:Math.max(0,ds)}});
+ var pad=8,gaps=rows.map(function(r){return Math.max(G,Math.ceil(r.desc)+6)}),bot=rows.length?Math.max(pad,Math.ceil(rows[rows.length-1].desc)+8):pad;
+ var H=Math.max(40,Math.ceil(pad+rows.reduce(function(a,r){return a+r.h},0)+gaps.slice(0,Math.max(0,rows.length-1)).reduce(function(a,g){return a+g},0)+bot));
  cv.width=W;cv.height=H;ctx.clearRect(0,0,W,H);ctx.fillStyle="#ffffff";ctx.textBaseline="alphabetic";
- var y=pad;rows.forEach(function(r){var x=r.x;r.rs.forEach(function(q){var w=wd(q,r.size);
+ var y=pad;rows.forEach(function(r,ri){var x=r.x;r.rs.forEach(function(q){var w=wd(q,r.size);
   if(q.d){ctx.save();ctx.translate(x,y+r.h);ctx.scale(NW,1);ctx.font=r.size*k+"px "+A;ctx.fillText(q.t,0,0);
    ctx.lineWidth=r.size*NB;ctx.lineJoin="round";ctx.strokeStyle=ctx.fillStyle;ctx.strokeText(q.t,0,0);ctx.restore()}
   else{ctx.font=r.size+"px "+P;ctx.fillText(q.t,x,y+r.h)}
-  x+=w});y+=r.h+G})}
+  x+=w});y+=r.h+gaps[ri]})}
 function skFonts(){
  if(SK.ready)return Promise.resolve();
  var load=function(f){return f.load().then(function(){document.fonts.add(f)})};
