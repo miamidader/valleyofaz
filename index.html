@@ -199,7 +199,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v10"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v11"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -280,7 +280,7 @@ function skFonts(){
 function skMsg(t){$("stkmsg").textContent=t}
 function openStack(title){
  var o=$("stk");if(!$("stkn").children.length){
-  [["auto","Auto"],["2","2"],["3","3"],["4","4"]].forEach(function(x){var b=el("button","",x[1]);b.type="button";b.dataset.n=x[0];b.onclick=function(){SK.n=x[0];skSeg();skDraw()};$("stkn").appendChild(b)})}
+  [["auto","Auto"],["3","3"],["4","4"]].forEach(function(x){var b=el("button","",x[1]);b.type="button";b.dataset.n=x[0];b.onclick=function(){SK.n=x[0];skSeg();skDraw()};$("stkn").appendChild(b)})}
  $("stkt").value=title.replace(/\s+/g," ").trim();skMsg("");$("stkim").style.display="none";skSeg();o.classList.add("on");o.scrollTop=0;
  skFonts().then(skDraw)}
 function skSeg(){Array.prototype.forEach.call($("stkn").children,function(b){b.setAttribute("aria-pressed",b.dataset.n===SK.n)})}
