@@ -85,6 +85,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .stage canvas{display:block;width:100%;height:auto}
 .stk .seg{display:flex;width:100%}
 .stk .seg button{flex:1;padding:0}
+.stk .chips .chip{height:40px;padding:0 12px;font-weight:700;text-transform:uppercase;font-size:14px}
 .stk .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 8px}
 .stk .btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .stk .btns .btn{justify-content:center;height:52px;border-radius:26px;font-size:16px}
@@ -120,6 +121,8 @@ details.info p{color:var(--muted);margin:8px 0 0}
 <div class="stk" id="stk" role="dialog" aria-label="Headline stacker"><div class="in">
  <div class="top"><h2>Headline stacker</h2><button class="btn" id="stkx" type="button">Done</button></div>
  <textarea id="stkt" aria-label="Headline" rows="3"></textarea>
+ <div class="lbl">Tap words to highlight <button class="btn" id="stkclr" type="button" style="height:30px;padding:0 12px;font-size:12px;margin-left:8px;vertical-align:middle">Clear</button></div>
+ <div class="chips" id="stkw"></div>
  <div class="lbl">Lines</div>
  <div class="seg" id="stkn" role="group" aria-label="Number of lines"></div>
  <div class="stage"><canvas id="stkc" aria-label="Stacked headline preview"></canvas></div>
@@ -199,7 +202,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v15"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v16"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -242,32 +245,38 @@ function render(){
  renderNav();renderSheet()}
 
 /* ---------- headline stacker (same logic as Post Builder) ---------- */
-var SK={n:"auto",ready:false,primary:"Anton"};
+var SK={n:"auto",ready:false,primary:"Anton",words:[],hi:{}};
 function skFix(t){return t.toUpperCase().replace(/(^|[\s(\[])'/g,"$1\u2018").replace(/'/g,"\u2019").replace(/(^|[\s(\[])"/g,"$1\u201C").replace(/"/g,"\u201D").replace(/&amp;/gi,"&")}
-function skSplit(words,n){var m=words.length;n=Math.min(n,m);if(n<=1)return[words.join(" ")];
+function skRange(i,j){var a=[];for(;i<j;i++)a.push(i);return a}
+function skSplit(words,n){var m=words.length;n=Math.min(n,m);if(n<=1)return[skRange(0,m)];
  function L(i,j){return words.slice(i,j).join(" ").length}
  var t=L(0,m)/n,best=[],prev=[],k,i,j;
  for(k=0;k<=n;k++){best.push(new Array(m+1).fill(Infinity));prev.push(new Array(m+1).fill(0))}best[0][0]=0;
  for(k=1;k<=n;k++)for(j=k;j<=m;j++)for(i=k-1;i<j;i++){var c=best[k-1][i]+Math.pow(L(i,j)-t,2);if(c<best[k][j]){best[k][j]=c;prev[k][j]=i}}
- var out=[];j=m;for(k=n;k>0;k--){i=prev[k][j];out.unshift(words.slice(i,j).join(" "));j=i}return out}
-function skLines(){var raw=skFix($("stkt").value.trim());if(!raw)return[];
- var w=raw.split(/\s+/),n=SK.n==="auto"?(raw.length>96&&w.length>=10?4:3):+SK.n;
- return n>0?skSplit(w,n):raw.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+ var out=[];j=m;for(k=n;k>0;k--){i=prev[k][j];out.unshift(skRange(i,j));j=i}return out}
+function skLines(){var raw=skFix($("stkt").value.trim());SK.words=raw?raw.split(/\s+/):[];if(!raw)return[];
+ var w=SK.words,n=SK.n==="auto"?(raw.length>96&&w.length>=10?4:3):+SK.n;
+ return skSplit(w,n)}
+function skRuns(idx){var out=[],W=SK.words,LIME=!!0;
+ function push(t,d,hi){var l=out[out.length-1];if(l&&!d&&!l.d&&l.hi===hi)l.t+=t;else out.push({t:t,d:d,hi:hi})}
+ idx.forEach(function(wi,p){var hi=!!SK.hi[wi];
+  if(p>0){var ph=!!SK.hi[idx[p-1]];push(" ",false,ph&&hi)}
+  W[wi].split(/([0-9$%#&@+]+)/).filter(Boolean).forEach(function(q){push(q,/^[0-9$%#&@+]+$/.test(q),hi)})});
+ return out}
 function skDraw(){
  var cv=$("stkc"),ctx=cv.getContext("2d"),W=1080,M=40,G=12,MX=260,tw=W-2*M,NW=1.08,NB=0.02;
  var P='"'+SK.primary+'", Impact, sans-serif',A="Anton, Impact, sans-serif",ls=skLines();
  function capOf(f){ctx.font='100px "'+f+'"';return ctx.measureText("H").actualBoundingBoxAscent/100||.72}
  var capR=capOf(SK.primary),k=capR/capOf("Anton");
- function runs(t){return t.split(/([0-9$%#&@+]+)/).filter(Boolean).map(function(q){return{t:q,d:/^[0-9$%#&@+]+$/.test(q)}})}
- function wd(r,size){if(r.d){ctx.font=size*k+"px "+A;return ctx.measureText(r.t).width*NW}ctx.font=size+"px "+P;return ctx.measureText(r.t).width}
- var rows=ls.map(function(t){var rs=runs(t),tot=rs.reduce(function(a,r){return a+wd(r,100)},0),size=100*tw/tot,h=capR*size;if(h>MX){size=MX/capR;h=MX}
+  function wd(r,size){if(r.d){ctx.font=size*k+"px "+A;return ctx.measureText(r.t).width*NW}ctx.font=size+"px "+P;return ctx.measureText(r.t).width}
+ var rows=ls.map(function(idx){var t=idx.map(function(i){return SK.words[i]}).join(" "),rs=skRuns(idx),tot=rs.reduce(function(a,r){return a+wd(r,100)},0),size=100*tw/tot,h=capR*size;if(h>MX){size=MX/capR;h=MX}
   var w=rs.reduce(function(a,r){return a+wd(r,size)},0),ds=0;
   if(/[,;]/.test(t)){ctx.font=size+"px "+P;ds=ctx.measureText(",").actualBoundingBoxDescent||size*0.2}
   return{rs:rs,size:size,h:h,x:M+(tw-w)/2,desc:Math.max(0,ds)}});
  var pad=8,gaps=rows.map(function(){return G}),bot=rows.length&&rows[rows.length-1].desc?Math.ceil(rows[rows.length-1].desc)+4:pad;
  var H=Math.max(40,Math.ceil(pad+rows.reduce(function(a,r){return a+r.h},0)+gaps.slice(0,Math.max(0,rows.length-1)).reduce(function(a,g){return a+g},0)+bot));
  cv.width=W;cv.height=H;ctx.clearRect(0,0,W,H);ctx.fillStyle="#ffffff";ctx.textBaseline="alphabetic";
- var y=pad;rows.forEach(function(r,ri){var x=r.x;r.rs.forEach(function(q){var w=wd(q,r.size);
+ var y=pad;rows.forEach(function(r,ri){var x=r.x;r.rs.forEach(function(q){var w=wd(q,r.size);ctx.fillStyle=q.hi?"#C4F765":"#ffffff";
   if(q.d){ctx.save();ctx.translate(x,y+r.h);ctx.scale(NW,1);ctx.font=r.size*k+"px "+A;ctx.fillText(q.t,0,0);
    ctx.lineWidth=r.size*NB;ctx.lineJoin="round";ctx.strokeStyle=ctx.fillStyle;ctx.strokeText(q.t,0,0);ctx.restore()}
   else{ctx.font=r.size+"px "+P;ctx.fillText(q.t,x,y+r.h)}
@@ -281,10 +290,14 @@ function skMsg(t){$("stkmsg").textContent=t}
 function openStack(title){
  var o=$("stk");if(!$("stkn").children.length){
   [["auto","Auto"],["3","3"],["4","4"]].forEach(function(x){var b=el("button","",x[1]);b.type="button";b.dataset.n=x[0];b.onclick=function(){SK.n=x[0];skSeg();skDraw()};$("stkn").appendChild(b)})}
- $("stkt").value=title.replace(/\s+/g," ").trim();skMsg("");$("stkim").style.display="none";skSeg();o.classList.add("on");o.scrollTop=0;
+ $("stkt").value=title.replace(/\s+/g," ").trim();SK.hi={};skChips();skMsg("");$("stkim").style.display="none";skSeg();o.classList.add("on");o.scrollTop=0;
  skFonts().then(skDraw)}
+function skChips(){var box=$("stkw");box.textContent="";var raw=skFix($("stkt").value.trim()),w=raw?raw.split(/\s+/):[];
+ w.forEach(function(t,i){var b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",!!SK.hi[i]);
+  b.onclick=function(){if(SK.hi[i])delete SK.hi[i];else SK.hi[i]=1;b.setAttribute("aria-pressed",!!SK.hi[i]);skDraw()};box.appendChild(b)})}
 function skSeg(){Array.prototype.forEach.call($("stkn").children,function(b){b.setAttribute("aria-pressed",b.dataset.n===SK.n)})}
-$("stkt").addEventListener("input",function(){skDraw()});
+$("stkt").addEventListener("input",function(){SK.hi={};skChips();skDraw()});
+$("stkclr").onclick=function(){SK.hi={};skChips();skDraw()};
 $("stkx").onclick=function(){$("stk").classList.remove("on")};
 $("stkcp").onclick=function(){var cv=$("stkc");
  try{navigator.clipboard.write([new ClipboardItem({"image/png":new Promise(function(r){cv.toBlob(r,"image/png")})})]).then(function(){skMsg("Copied. Now paste it in Bazaart.")},function(){fb()})}catch(e){fb()}
