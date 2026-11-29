@@ -82,7 +82,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .stk .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .stk textarea{width:100%;min-height:84px;background:var(--card);border:1px solid #2f2f2f;border-radius:14px;color:var(--ink);font:inherit;font-size:16px;font-weight:600;padding:12px 14px;resize:vertical;text-transform:uppercase}
 .stage{margin:16px 0 4px;border-radius:14px;border:1px solid #2a2a2a;padding:18px 10px;background:repeating-conic-gradient(#1b1b1b 0 25%,#242424 0 50%) 0 0/20px 20px}
-.stage canvas{display:block;width:100%;height:auto}
+.stage canvas{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:block;width:100%;height:auto}
 .stk .seg{display:flex;width:100%}
 .stk .seg button{flex:1;padding:0}
 .stk .chips .chip{height:40px;padding:0 12px;font-weight:700;text-transform:uppercase;font-size:14px}
@@ -121,8 +121,7 @@ details.info p{color:var(--muted);margin:8px 0 0}
 <div class="stk" id="stk" role="dialog" aria-label="Headline stacker"><div class="in">
  <div class="top"><h2>Headline stacker</h2><button class="btn" id="stkx" type="button">Done</button></div>
  <textarea id="stkt" aria-label="Headline" rows="3"></textarea>
- <div class="lbl">Tap words to highlight <button class="btn" id="stkclr" type="button" style="height:30px;padding:0 12px;font-size:12px;margin-left:8px;vertical-align:middle">Clear</button></div>
- <div class="chips" id="stkw"></div>
+ <div class="lbl">Tap a word in the headline to highlight it <button class="btn" id="stkclr" type="button" style="height:30px;padding:0 12px;font-size:12px;margin-left:8px;vertical-align:middle">Clear</button></div>
  <div class="lbl">Lines</div>
  <div class="seg" id="stkn" role="group" aria-label="Number of lines"></div>
  <div class="stage"><canvas id="stkc" aria-label="Stacked headline preview"></canvas></div>
@@ -202,7 +201,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v16"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v17"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -258,10 +257,10 @@ function skLines(){var raw=skFix($("stkt").value.trim());SK.words=raw?raw.split(
  var w=SK.words,n=SK.n==="auto"?(raw.length>96&&w.length>=10?4:3):+SK.n;
  return skSplit(w,n)}
 function skRuns(idx){var out=[],W=SK.words,LIME=!!0;
- function push(t,d,hi){var l=out[out.length-1];if(l&&!d&&!l.d&&l.hi===hi)l.t+=t;else out.push({t:t,d:d,hi:hi})}
+ function push(t,d,hi,wi){var l=out[out.length-1];if(l&&!d&&!l.d&&l.hi===hi){l.t+=t;l.parts.push({t:t,wi:wi})}else out.push({t:t,d:d,hi:hi,parts:[{t:t,wi:wi}]})}
  idx.forEach(function(wi,p){var hi=!!SK.hi[wi];
-  if(p>0){var ph=!!SK.hi[idx[p-1]];push(" ",false,ph&&hi)}
-  W[wi].split(/([0-9$%#&@+]+)/).filter(Boolean).forEach(function(q){push(q,/^[0-9$%#&@+]+$/.test(q),hi)})});
+  if(p>0){var ph=!!SK.hi[idx[p-1]];push(" ",false,ph&&hi,-1)}
+  W[wi].split(/([0-9$%#&@+]+)/).filter(Boolean).forEach(function(q){push(q,/^[0-9$%#&@+]+$/.test(q),hi,wi)})});
  return out}
 function skDraw(){
  var cv=$("stkc"),ctx=cv.getContext("2d"),W=1080,M=40,G=12,MX=260,tw=W-2*M,NW=1.08,NB=0.02;
@@ -276,7 +275,9 @@ function skDraw(){
  var pad=8,gaps=rows.map(function(){return G}),bot=rows.length&&rows[rows.length-1].desc?Math.ceil(rows[rows.length-1].desc)+4:pad;
  var H=Math.max(40,Math.ceil(pad+rows.reduce(function(a,r){return a+r.h},0)+gaps.slice(0,Math.max(0,rows.length-1)).reduce(function(a,g){return a+g},0)+bot));
  cv.width=W;cv.height=H;ctx.clearRect(0,0,W,H);ctx.fillStyle="#ffffff";ctx.textBaseline="alphabetic";
- var y=pad;rows.forEach(function(r,ri){var x=r.x;r.rs.forEach(function(q){var w=wd(q,r.size);ctx.fillStyle=q.hi?"#C4F765":"#ffffff";
+ SK.boxes=[];SK.rowsY=[];
+ var y=pad;rows.forEach(function(r,ri){var x=r.x;SK.rowsY.push({y0:y,y1:y+r.h});r.rs.forEach(function(q){var w=wd(q,r.size);ctx.fillStyle=q.hi?"#C4F765":"#ffffff";
+  if(q.d){SK.boxes.push({wi:q.parts[0].wi,x0:x,x1:x+w,row:ri})}else{ctx.font=r.size+"px "+P;var acc=0;q.parts.forEach(function(pt){var pw=ctx.measureText(pt.t).width;if(pt.wi>=0)SK.boxes.push({wi:pt.wi,x0:x+acc,x1:x+acc+pw,row:ri});acc+=pw})}
   if(q.d){ctx.save();ctx.translate(x,y+r.h);ctx.scale(NW,1);ctx.font=r.size*k+"px "+A;ctx.fillText(q.t,0,0);
    ctx.lineWidth=r.size*NB;ctx.lineJoin="round";ctx.strokeStyle=ctx.fillStyle;ctx.strokeText(q.t,0,0);ctx.restore()}
   else{ctx.font=r.size+"px "+P;ctx.fillText(q.t,x,y+r.h)}
@@ -292,11 +293,13 @@ function openStack(title){
   [["auto","Auto"],["3","3"],["4","4"]].forEach(function(x){var b=el("button","",x[1]);b.type="button";b.dataset.n=x[0];b.onclick=function(){SK.n=x[0];skSeg();skDraw()};$("stkn").appendChild(b)})}
  $("stkt").value=title.replace(/\s+/g," ").trim();SK.hi={};skChips();skMsg("");$("stkim").style.display="none";skSeg();o.classList.add("on");o.scrollTop=0;
  skFonts().then(skDraw)}
-function skChips(){var box=$("stkw");box.textContent="";var raw=skFix($("stkt").value.trim()),w=raw?raw.split(/\s+/):[];
- w.forEach(function(t,i){var b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",!!SK.hi[i]);
-  b.onclick=function(){if(SK.hi[i])delete SK.hi[i];else SK.hi[i]=1;b.setAttribute("aria-pressed",!!SK.hi[i]);skDraw()};box.appendChild(b)})}
+function skChips(){}
 function skSeg(){Array.prototype.forEach.call($("stkn").children,function(b){b.setAttribute("aria-pressed",b.dataset.n===SK.n)})}
 $("stkt").addEventListener("input",function(){SK.hi={};skChips();skDraw()});
+$("stkc").addEventListener("click",function(e){var cv=this,rc=cv.getBoundingClientRect(),px=(e.clientX-rc.left)*cv.width/rc.width,py=(e.clientY-rc.top)*cv.height/rc.height,best=-1,bd=1e9,wi=-1,wdist=1e9;
+ (SK.rowsY||[]).forEach(function(r,i){var d=py<r.y0?r.y0-py:py>r.y1?py-r.y1:0;if(d<bd){bd=d;best=i}});if(best<0)return;
+ (SK.boxes||[]).forEach(function(b){if(b.row!==best)return;var d=px<b.x0?b.x0-px:px>b.x1?px-b.x1:0;if(d<wdist){wdist=d;wi=b.wi}});
+ if(wi<0)return;if(SK.hi[wi])delete SK.hi[wi];else SK.hi[wi]=1;skDraw()});
 $("stkclr").onclick=function(){SK.hi={};skChips();skDraw()};
 $("stkx").onclick=function(){$("stk").classList.remove("on")};
 $("stkcp").onclick=function(){var cv=$("stkc");
