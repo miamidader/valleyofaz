@@ -228,7 +228,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v22"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v23"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -353,7 +353,7 @@ if(PS.c&&PS.fm&&PS.rect){var R=PS.rect,oc=PS.oc||(PS.oc=document.createElement("
  c.drawImage($("stkc"),0,top)}
 function psOpen(){psLogo();$("pstmsg").textContent="";$("pstim").style.display="none";$("pst").classList.add("on");$("pst").scrollTop=0;psDraw();psHint()}
 function psHint(){$("psth").textContent=PS.img?"Drag to move \u00b7 pinch to zoom \u00b7 touch the circle to move or resize it":"Choose a photo to start"}
-function psThumb(i){var k=540/Math.max(i.width,i.height),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,w,h);return{w:w,h:h,d:x.getImageData(0,0,w,h).data}}
+function psThumb(i){var k=720/Math.max(i.width,i.height),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,w,h);return{w:w,h:h,d:x.getImageData(0,0,w,h).data}}
 function psFlood(sx,sy,tol){var th=PS.th,w=th.w,h=th.h,d=th.d;sx=Math.max(0,Math.min(w-1,sx|0));sy=Math.max(0,Math.min(h-1,sy|0));
  var r=0,g=0,b=0,n=0,x,y;for(y=Math.max(0,sy-2);y<=Math.min(h-1,sy+2);y++)for(x=Math.max(0,sx-2);x<=Math.min(w-1,sx+2);x++){var k=(y*w+x)*4;r+=d[k];g+=d[k+1];b+=d[k+2];n++}r/=n;g/=n;b/=n;
  var T2=tol*tol,C2=Math.pow(tol*.35,2),F2=Math.pow(tol*2.4,2),sel=new Uint8Array(w*h),st=[sy*w+sx];sel[st[0]]=1;
@@ -361,9 +361,23 @@ function psFlood(sx,sy,tol){var th=PS.th,w=th.w,h=th.h,d=th.d;sx=Math.max(0,Math
   for(var j=0;j<4;j++){var q=nb[j];if(q<0||sel[q])continue;var qk=q*4,dr=d[qk]-r,dg=d[qk+1]-g,db=d[qk+2]-b,ds=dr*dr+dg*dg+db*db;
    if(ds<=T2){sel[q]=1;st.push(q)}else if(ds<=F2){var er=d[qk]-d[pk],eg=d[qk+1]-d[pk+1],eb=d[qk+2]-d[pk+2];if(er*er+eg*eg+eb*eb<=C2){sel[q]=1;st.push(q)}}}}
  return sel}
-function psMask(){if(!PS.taps.length||!PS.th){PS.fm=null;return}var th=PS.th,c=document.createElement("canvas");c.width=th.w;c.height=th.h;var x=c.getContext("2d"),id=x.createImageData(th.w,th.h),i,t;
- for(t=0;t<PS.taps.length;t++){var s=PS.taps[t].sel;for(i=0;i<s.length;i++)if(s[i]){id.data[i*4+3]=255}}
- x.putImageData(id,0,0);PS.fm=c}
+function psBlur(a,w,h,r){var t=new Float32Array(w*h),o=new Float32Array(w*h),x,y,i,acc,n=2*r+1;
+ for(y=0;y<h;y++){acc=0;for(i=-r;i<=r;i++)acc+=a[y*w+Math.max(0,Math.min(w-1,i))];for(x=0;x<w;x++){t[y*w+x]=acc/n;acc+=a[y*w+Math.min(w-1,x+r+1)]-a[y*w+Math.max(0,x-r)]}}
+ for(x=0;x<w;x++){acc=0;for(i=-r;i<=r;i++)acc+=t[Math.max(0,Math.min(h-1,i))*w+x];for(y=0;y<h;y++){o[y*w+x]=acc/n;acc+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}
+ return o}
+function psMask(){if(!PS.taps.length||!PS.th){PS.fm=null;return}var th=PS.th,w=th.w,h=th.h,N=w*h,u=new Uint8Array(N),i,t,x,y;
+ for(t=0;t<PS.taps.length;t++){var sl=PS.taps[t].sel;for(i=0;i<N;i++)if(sl[i])u[i]=1}
+ /* fill holes: anything not reachable from the border without crossing the selection becomes selected */
+ var out=new Uint8Array(N),st=[];function seed(p){if(!u[p]&&!out[p]){out[p]=1;st.push(p)}}
+ for(x=0;x<w;x++){seed(x);seed((h-1)*w+x)}for(y=0;y<h;y++){seed(y*w);seed(y*w+w-1)}
+ while(st.length){var p=st.pop(),px=p%w,py=(p-px)/w;if(px>0)seed(p-1);if(px<w-1)seed(p+1);if(py>0)seed(p-w);if(py<h-1)seed(p+w)}
+ var f=new Float32Array(N);for(i=0;i<N;i++)f[i]=out[i]?0:1;
+ /* round off spurs and jaggies, then soften the edge */
+ var rb=Math.max(3,Math.round(w/90)),b1=psBlur(f,w,h,rb);for(i=0;i<N;i++)b1[i]=b1[i]>.5?1:0;
+ var b2=psBlur(b1,w,h,Math.max(1,Math.round(rb/3)));
+ var c=document.createElement("canvas");c.width=w;c.height=h;var cx=c.getContext("2d"),id=cx.createImageData(w,h);
+ for(i=0;i<N;i++){var v=(b2[i]-.2)/.6;v=v<0?0:v>1?1:v;id.data[i*4+3]=Math.round(255*v*v*(3-2*v))}
+ cx.putImageData(id,0,0);PS.fm=c}
 function psPick(q){if(!PS.rect||!PS.th)return;var R=PS.rect,tx=(q.x-R.x)/R.w*PS.th.w,ty=(q.y-R.y)/R.h*PS.th.h;if(tx<0||ty<0||tx>=PS.th.w||ty>=PS.th.h)return;
  var tol=+$("pstt").value;PS.taps.push({x:tx,y:ty,tol:tol,sel:psFlood(tx,ty,tol)});psMask();psDraw()}
 function psPickMode(on){PS.pick=!!on;$("pstpk").setAttribute("aria-pressed",PS.pick);$("pstpk").classList.toggle("p",PS.pick);$("pstpk").textContent=PS.pick?"Done":"Tuck circle behind photo";$("pstfs").style.display=PS.pick?"block":"none";if(PS.rect)psDraw()}
