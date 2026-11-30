@@ -18,8 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS_PATH = ROOT / "feeds.json"
 OUT_PATH = ROOT / "data" / "items.json"
-KEEP_DAYS = 7
-MAX_ITEMS = 1200
+KEEP_DAYS = 6
+MAX_ITEMS = 1800
 UA = "Mozilla/5.0 (compatible; valleyofaz-reader/1.0)"
 
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -184,7 +184,7 @@ def norm_title(title):
 
 
 STOP = set("a an the of in on at to for and or but with as by from is are was were be been after before over into near amid says say said new via vs his her its their who what how why".split())
-LOCAL_OUTLETS = ["abc15", "azfamily", "az family", "12news", "fox 10", "ktar", "azcentral", "arizona republic", "phoenix new times", "axios", "kjzz", "cbs news 5", "kpnx", "kpho", "city of ", "police", "fire department"]
+LOCAL_OUTLETS = ["abc15", "azfamily", "az family", "12news", "fox 10", "ktar", "azcentral", "arizona republic", "phoenix new times", "axios", "kjzz", "cbs news 5", "kpnx", "kpho", "city of ", "police", "fire department", "arizona mirror", "arizona sports", "cronkite", "phoenix magazine", "asu news", "state press", "phoenix business journal", "az big media", "ahwatukee", "arizona pbs", "valley metro", "adot", "maricopa county"]
 CAT_WEIGHT = {"Crime & Safety": 14, "Roads & Weather": 10, "Openings": 12, "Government": 8, "Community": 6, "Sports": 4}
 HIGH_WORDS = ["shot", "shooting", "killed", "dead", "death", "homicide", "murder", "explosion", "standoff", "evacuat", "missing", "amber alert", "stabbing", "wildfire", "drowning", "crash", "chase", "barricade"]
 HOOK_WORDS = ["video", "caught on camera", "viral", "shocking", "surprising", "first", "record", "rare", "mystery", "discover", "rescued", "dog", "kids", "child", "baby", "massive", "huge", "closing", "closes", "opens", "opening", "free", "warning", "warns"]

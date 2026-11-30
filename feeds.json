@@ -284,7 +284,7 @@
   {
    "id": "site-abc15",
    "name": "Outlet: ABC15",
-   "url": "https://news.google.com/rss/search?q=site%3Aabc15.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Aabc15.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -308,7 +308,7 @@
   {
    "id": "site-ktar",
    "name": "Outlet: KTAR",
-   "url": "https://news.google.com/rss/search?q=site%3Aktar.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Aktar.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -316,7 +316,7 @@
   {
    "id": "site-kjzz",
    "name": "Outlet: KJZZ",
-   "url": "https://news.google.com/rss/search?q=site%3Akjzz.org+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Akjzz.org+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -332,7 +332,7 @@
   {
    "id": "site-newtimes",
    "name": "Outlet: Phoenix New Times",
-   "url": "https://news.google.com/rss/search?q=site%3Aphoenixnewtimes.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Aphoenixnewtimes.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -340,7 +340,7 @@
   {
    "id": "site-pbj",
    "name": "Outlet: Phoenix Business Journal",
-   "url": "https://news.google.com/rss/search?q=site%3Abizjournals.com%2Fphoenix+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Abizjournals.com%2Fphoenix+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -348,7 +348,7 @@
   {
    "id": "site-azmirror",
    "name": "Outlet: Arizona Mirror",
-   "url": "https://news.google.com/rss/search?q=site%3Aazmirror.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Aazmirror.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested",
@@ -357,7 +357,7 @@
   {
    "id": "site-cronkite",
    "name": "Outlet: Cronkite News",
-   "url": "https://news.google.com/rss/search?q=site%3Acronkitenews.azpbs.org+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Acronkitenews.azpbs.org+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested",
@@ -366,7 +366,7 @@
   {
    "id": "site-axios",
    "name": "Outlet: Axios Phoenix",
-   "url": "https://news.google.com/rss/search?q=site%3Aaxios.com%2Flocal%2Fphoenix+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Aaxios.com%2Flocal%2Fphoenix+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -374,7 +374,7 @@
   {
    "id": "site-captimes",
    "name": "Outlet: Arizona Capitol Times",
-   "url": "https://news.google.com/rss/search?q=site%3Aazcapitoltimes.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Aazcapitoltimes.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested",
@@ -383,7 +383,7 @@
   {
    "id": "site-evt",
    "name": "Outlet: East Valley Tribune",
-   "url": "https://news.google.com/rss/search?q=site%3Aeastvalleytribune.com+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=site%3Aeastvalleytribune.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -470,7 +470,7 @@
   {
    "id": "topic-food",
    "name": "Topic: Food and restaurants",
-   "url": "https://news.google.com/rss/search?q=%28%22restaurant+review%22+OR+%22best+restaurants%22+OR+%22James+Beard%22+OR+%22food+critic%22+OR+chef%29+%28Phoenix+OR+Scottsdale+OR+Tempe+OR+Mesa+OR+Gilbert%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=%28%22restaurant+review%22+OR+%22best+restaurants%22+OR+%22James+Beard%22+OR+%22food+critic%22+OR+chef%29+%28Phoenix+OR+Scottsdale+OR+Tempe+OR+Mesa+OR+Gilbert%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -529,7 +529,7 @@
   {
    "id": "off-cities",
    "name": "Official: City announcements",
-   "url": "https://news.google.com/rss/search?q=%28%22City+of+Mesa%22+OR+%22City+of+Tempe%22+OR+%22City+of+Chandler%22+OR+%22City+of+Scottsdale%22+OR+%22Town+of+Gilbert%22+OR+%22City+of+Glendale%22+OR+%22City+of+Peoria%22+OR+%22City+of+Surprise%22%29+%28announces+OR+announced+OR+%22city+council%22+OR+project+OR+plan%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=%28%22City+of+Mesa%22+OR+%22City+of+Tempe%22+OR+%22City+of+Chandler%22+OR+%22City+of+Scottsdale%22+OR+%22Town+of+Gilbert%22+OR+%22City+of+Glendale%22+OR+%22City+of+Peoria%22+OR+%22City+of+Surprise%22%29+%28announces+OR+announced+OR+%22city+council%22+OR+project+OR+plan%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "Official",
    "enabled": true,
    "status": "untested"
@@ -537,8 +537,377 @@
   {
    "id": "off-county",
    "name": "Official: Maricopa County and ADOT",
-   "url": "https://news.google.com/rss/search?q=%28%22Maricopa+County%22+OR+ADOT%29+%28announces+OR+announced+OR+closure+OR+%22traffic+alert%22+OR+supervisors%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=%28%22Maricopa+County%22+OR+ADOT%29+%28announces+OR+announced+OR+closure+OR+%22traffic+alert%22+OR+supervisors%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "Official",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-ktar",
+   "name": "KTAR",
+   "url": "https://ktar.com/feed/",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-12news",
+   "name": "12News",
+   "url": "https://www.12news.com/feeds/syndication/rss/news/local",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-azfamily",
+   "name": "AZ Family",
+   "url": "https://www.azfamily.com/arc/outboundfeeds/rss/?outputType=xml",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-fox10",
+   "name": "Fox 10 Phoenix",
+   "url": "https://www.fox10phoenix.com/rss/category/news",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-abc15",
+   "name": "ABC15",
+   "url": "https://www.abc15.com/news/local-news.rss",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-azmirror",
+   "name": "Arizona Mirror",
+   "url": "https://azmirror.com/feed/",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-arizonasports",
+   "name": "Arizona Sports",
+   "url": "https://arizonasports.com/feed/",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-cronkite",
+   "name": "Cronkite News",
+   "url": "https://cronkitenews.azpbs.org/feed/",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-azcentral",
+   "name": "The Arizona Republic",
+   "url": "https://www.azcentral.com/arc/outboundfeeds/rss/?outputType=xml",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-phxmag",
+   "name": "Phoenix Magazine",
+   "url": "https://www.phoenixmag.com/feed/",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-asu",
+   "name": "ASU News",
+   "url": "https://news.asu.edu/feed",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "rss-statepress",
+   "name": "The State Press",
+   "url": "https://www.statepress.com/feed/",
+   "group": "Outlet feed",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-arizonasports",
+   "name": "Outlet: Arizona Sports",
+   "url": "https://news.google.com/rss/search?q=site%3Aarizonasports.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-phxmag",
+   "name": "Outlet: Phoenix Magazine",
+   "url": "https://news.google.com/rss/search?q=site%3Aphoenixmag.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-statepress",
+   "name": "Outlet: The State Press",
+   "url": "https://news.google.com/rss/search?q=site%3Astatepress.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-bizjournal",
+   "name": "Outlet: Phoenix Business Journal",
+   "url": "https://news.google.com/rss/search?q=site%3Abizjournals.com%2Fphoenix+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-azbigmedia",
+   "name": "Outlet: AZ Big Media",
+   "url": "https://news.google.com/rss/search?q=site%3Aazbigmedia.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-ahwatukee",
+   "name": "Outlet: Ahwatukee Foothills News",
+   "url": "https://news.google.com/rss/search?q=site%3Aahwatukee.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-asunews",
+   "name": "Outlet: ASU News",
+   "url": "https://news.google.com/rss/search?q=site%3Anews.asu.edu+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-azdot",
+   "name": "Outlet: ADOT",
+   "url": "https://news.google.com/rss/search?q=site%3Aazdot.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-valleymetro",
+   "name": "Outlet: Valley Metro",
+   "url": "https://news.google.com/rss/search?q=site%3Avalleymetro.org+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-centersquare",
+   "name": "Outlet: The Center Square Arizona",
+   "url": "https://news.google.com/rss/search?q=site%3Athecentersquare.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-azpbs",
+   "name": "Outlet: Arizona PBS",
+   "url": "https://news.google.com/rss/search?q=site%3Aazpbs.org+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-gcu",
+   "name": "Outlet: GCU News",
+   "url": "https://news.google.com/rss/search?q=site%3Anews.gcu.edu+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-mesaaz",
+   "name": "Outlet: City of Mesa",
+   "url": "https://news.google.com/rss/search?q=site%3Amesaaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-tempe",
+   "name": "Outlet: City of Tempe",
+   "url": "https://news.google.com/rss/search?q=site%3Atempe.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-scottsdaleaz",
+   "name": "Outlet: City of Scottsdale",
+   "url": "https://news.google.com/rss/search?q=site%3Ascottsdaleaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-chandleraz",
+   "name": "Outlet: City of Chandler",
+   "url": "https://news.google.com/rss/search?q=site%3Achandleraz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-glendaleaz",
+   "name": "Outlet: City of Glendale",
+   "url": "https://news.google.com/rss/search?q=site%3Aglendaleaz.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-gilbertaz",
+   "name": "Outlet: Town of Gilbert",
+   "url": "https://news.google.com/rss/search?q=site%3Agilbertaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-maricopa",
+   "name": "Outlet: Maricopa County",
+   "url": "https://news.google.com/rss/search?q=site%3Amaricopa.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "Official",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-crime",
+   "name": "Topic: Crime and courts",
+   "url": "https://news.google.com/rss/search?q=%28arrested+OR+shooting+OR+killed+OR+%22pleaded+guilty%22+OR+sentenced+OR+charged+OR+indicted%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-traffic",
+   "name": "Topic: Traffic and closures",
+   "url": "https://news.google.com/rss/search?q=%28%22Loop+101%22+OR+%22Loop+202%22+OR+%22I-10%22+OR+%22I-17%22+OR+%22US+60%22+OR+%22SR+51%22+OR+%22Loop+303%22%29+%28closure+OR+crash+OR+%22lane+restrictions%22+OR+construction%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-politics",
+   "name": "Topic: Politics and government",
+   "url": "https://news.google.com/rss/search?q=%28%22Maricopa+County%22+OR+%22Phoenix+City+Council%22+OR+%22Hobbs%22+OR+%22Arizona+Legislature%22+OR+%22Board+of+Supervisors%22%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-viral",
+   "name": "Topic: Viral and trending",
+   "url": "https://news.google.com/rss/search?q=%28viral+OR+TikTok+OR+%22went+viral%22+OR+%22social+media%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-restaurants",
+   "name": "Topic: Restaurants and food openings",
+   "url": "https://news.google.com/rss/search?q=%28restaurant+OR+cafe+OR+bakery+OR+%22food+truck%22+OR+chef%29+%28opens+OR+opening+OR+closing+OR+closes+OR+%22new+location%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-health",
+   "name": "Topic: Health and hospitals",
+   "url": "https://news.google.com/rss/search?q=%28hospital+OR+measles+OR+outbreak+OR+%22Banner+Health%22+OR+HonorHealth+OR+%22Phoenix+Children%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-sportsnews",
+   "name": "Topic: Arizona sports news",
+   "url": "https://news.google.com/rss/search?q=%28%22Suns%22+OR+%22Diamondbacks%22+OR+%22Cardinals%22+OR+%22Mercury%22+OR+%22ASU+football%22+OR+%22Arizona+State%22%29+%28injury+OR+trade+OR+signs+OR+fired+OR+recap%29+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-realestate",
+   "name": "Topic: Real estate and development",
+   "url": "https://news.google.com/rss/search?q=%28development+OR+rezoning+OR+%22new+apartments%22+OR+%22mixed-use%22+OR+%22data+center%22+OR+%22groundbreaking%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-wildlife",
+   "name": "Topic: Wildlife and outdoors",
+   "url": "https://news.google.com/rss/search?q=%28rattlesnake+OR+javelina+OR+coyote+OR+bobcat+OR+%22mountain+lion%22+OR+hiker+OR+rescue+OR+%22Camelback%22+OR+%22Piestewa%22%29+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-airport",
+   "name": "Topic: Sky Harbor and travel",
+   "url": "https://news.google.com/rss/search?q=%28%22Sky+Harbor%22+OR+%22Mesa+Gateway%22+OR+%22Phoenix+airport%22+OR+TSA%29+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
    "enabled": true,
    "status": "untested"
   }

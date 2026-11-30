@@ -1,11 +1,10 @@
 name: Update news feed
-# Refreshes data/items.json a few times a day.
+# Refreshes the news every 30 minutes from 5 AM to midnight Arizona time.
+# The fresh copy is force-pushed to a one-commit "data" branch, so the repo history does not grow.
+# main still gets a copy 4 times a day as a fallback.
 on:
   schedule:
-    - cron: '0 12 * * *'   # 5 AM Arizona
-    - cron: '0 18 * * *'   # 11 AM
-    - cron: '0 23 * * *'   # 4 PM
-    - cron: '0 4 * * *'    # 9 PM
+    - cron: '*/30 12-23,0-6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,8 +23,25 @@ jobs:
       - name: Fetch On this day history
         run: python scripts/fetch_history.py
         continue-on-error: true
-      - name: Save feed
+      - name: Publish fresh data to the data branch
         run: |
+          set -e
+          mkdir -p /tmp/out/data
+          cp data/items.json data/history.json /tmp/out/data/ 2>/dev/null || cp data/items.json /tmp/out/data/
+          cd /tmp/out
+          git init -q -b data
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Feed $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+      - name: Save a copy to main (4 times a day)
+        run: |
+          H=$(date -u +%H)
+          M=$(date -u +%M)
+          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
+            case "$H" in 12|18|23|04) [ "$M" -lt 30 ] || exit 0 ;; *) exit 0 ;; esac
+          fi
           git config user.name "feed-bot"
           git config user.email "feed-bot@users.noreply.github.com"
           git add data/items.json data/history.json
