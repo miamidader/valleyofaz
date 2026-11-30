@@ -152,6 +152,8 @@ details.info p{color:var(--muted);margin:8px 0 0}
  <div class="row"><button class="btn" id="pstph" type="button">Choose photo</button><button class="btn" id="pstrs" type="button">Reset photo</button></div>
  <input type="file" id="pstf" accept="image/*" hidden><input type="file" id="pstf2" accept="image/*" hidden>
  <div class="row"><button class="btn" id="pstci" type="button">Add circle photo</button><button class="btn" id="pstcx" type="button" style="display:none">Remove circle</button></div>
+ <div id="pstfr" style="display:none;margin-top:14px"><div class="row" style="margin-top:0"><button class="btn" id="pstpk" type="button" aria-pressed="false">Tuck circle behind photo</button><button class="btn" id="pstpu" type="button" style="flex:none;padding:0 20px">Undo</button></div>
+ <div id="pstfs" style="display:none;margin-top:10px"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700">Tap the part that should sit in front</div><div style="font-size:12px;color:var(--muted);margin-top:6px">Selection size</div><input id="pstt" type="range" min="12" max="100" value="42" aria-label="Selection size" style="width:100%;height:36px;accent-color:#C4F765"></div></div>
  <div id="pstsz" style="display:none;margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700"><span>Circle size</span></div><input id="pstr" type="range" min="90" max="380" value="210" aria-label="Circle size" style="width:100%;height:36px;accent-color:#C4F765"></div>
  <div class="go"><button class="btn p" id="pstsh" type="button">Share</button><button class="btn" id="pstcp" type="button">Copy image</button></div>
  <p class="note" id="pstmsg" style="font-size:13px;color:var(--muted);margin:10px 0 0;min-height:18px"></p>
@@ -226,7 +228,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v21"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v22"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -332,7 +334,7 @@ $("stkcp").onclick=function(){var cv=$("stkc");
  function fb(){skMsg("Copy was blocked. Press and hold the image below to save it.");$("stkim").src=cv.toDataURL("image/png");$("stkim").style.display="block"}};
 
 /* ---------- post composer: photo + fade + logo + stacked headline ---------- */
-var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fd:45,c:null,tgt:"p"};
+var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fd:45,c:null,tgt:"p",th:null,taps:[],fm:null,rect:null,pick:false,multi:false,oc:null,oc2:null};
 var PW=1080,PH=1440;
 window.__PS=PS;function psLogo(){if(PS.logo)return;var i=new Image();i.onload=function(){PS.logo=i;psDraw()};i.src="assets/wordmark.png"}
 function psGeom(){var hc=$("stkc"),hh=hc.height,top=PH-hh-20;return{hh:hh,top:top}}
@@ -340,16 +342,32 @@ function psBase(top){return PS.img?Math.max(PW/PS.img.width,top/PS.img.height):1
 function psClamp(top){if(!PS.img)return;var s=psBase(top)*PS.sc,mx=Math.max(0,(PS.img.width*s-PW)/2),my=Math.max(0,(PS.img.height*s-top)/2);PS.ox=Math.max(-mx,Math.min(mx,PS.ox));PS.oy=Math.max(-my,Math.min(my,PS.oy))}
 function psDraw(){var cv=$("pstc"),c=cv.getContext("2d"),g=psGeom(),top=g.top;
  c.fillStyle="#000";c.fillRect(0,0,PW,PH);
- if(PS.img){psClamp(top);var s=psBase(top)*PS.sc,w=PS.img.width*s,h=PS.img.height*s;c.save();c.beginPath();c.rect(0,0,PW,PH);c.clip();c.drawImage(PS.img,PW/2+PS.ox-w/2,top/2+PS.oy-h/2,w,h);c.restore()}
+ if(PS.img){psClamp(top);var s=psBase(top)*PS.sc,w=PS.img.width*s,h=PS.img.height*s;c.save();c.beginPath();c.rect(0,0,PW,PH);c.clip();PS.rect={x:PW/2+PS.ox-w/2,y:top/2+PS.oy-h/2,w:w,h:h};c.drawImage(PS.img,PS.rect.x,PS.rect.y,w,h);c.restore()}
  else{c.fillStyle="#1a1a1a";c.fillRect(0,0,PW,top);c.fillStyle="#777";c.font='600 44px Inter,sans-serif';c.textAlign="center";c.fillText("Choose a photo",PW/2,top/2);c.textAlign="left"}
  if(PS.c){var q=PS.c;q.x=Math.max(0,Math.min(PW,q.x));q.y=Math.max(0,Math.min(top,q.y));var cs=Math.max(2*q.r/q.img.width,2*q.r/q.img.height);c.save();c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.clip();c.drawImage(q.img,q.x-q.img.width*cs/2,q.y-q.img.height*cs/2,q.img.width*cs,q.img.height*cs);c.restore();c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.lineWidth=Math.max(6,q.r*.06);c.strokeStyle="#C4F765";c.stroke()}
+if(PS.c&&PS.fm&&PS.rect){var R=PS.rect,oc=PS.oc||(PS.oc=document.createElement("canvas"));oc.width=PW;oc.height=PH;var o=oc.getContext("2d");o.drawImage(PS.img,R.x,R.y,R.w,R.h);o.globalCompositeOperation="destination-in";o.drawImage(PS.fm,R.x,R.y,R.w,R.h);c.drawImage(oc,0,0)}
+ if(PS.pick&&PS.fm&&PS.rect){var R2=PS.rect,t2=PS.oc2||(PS.oc2=document.createElement("canvas"));t2.width=PW;t2.height=PH;var o2=t2.getContext("2d");o2.fillStyle="#C4F765";o2.fillRect(0,0,PW,PH);o2.globalCompositeOperation="destination-in";o2.drawImage(PS.fm,R2.x,R2.y,R2.w,R2.h);c.globalAlpha=.45;c.drawImage(t2,0,0);c.globalAlpha=1}
  var fh=200,fd=PS.fd,fb=top+fd,gr=c.createLinearGradient(0,fb-fh,0,fb);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.55,"rgba(0,0,0,.72)");gr.addColorStop(1,"rgba(0,0,0,1)");
  c.fillStyle=gr;c.fillRect(0,fb-fh,PW,fh);c.fillStyle="#000";c.fillRect(0,fb,PW,PH-fb);
  if(PS.logo){var lw=150,lh=lw*PS.logo.height/PS.logo.width;c.drawImage(PS.logo,(PW-lw)/2,top-lh-4,lw,lh)}
  c.drawImage($("stkc"),0,top)}
 function psOpen(){psLogo();$("pstmsg").textContent="";$("pstim").style.display="none";$("pst").classList.add("on");$("pst").scrollTop=0;psDraw();psHint()}
 function psHint(){$("psth").textContent=PS.img?"Drag to move \u00b7 pinch to zoom \u00b7 touch the circle to move or resize it":"Choose a photo to start"}
-function psSetFile(f){if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){PS.img=i;PS.sc=1;PS.ox=0;PS.oy=0;psDraw();psHint();URL.revokeObjectURL(u)};i.onerror=function(){$("pstmsg").textContent="That photo could not be opened."};i.src=u}
+function psThumb(i){var k=540/Math.max(i.width,i.height),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,w,h);return{w:w,h:h,d:x.getImageData(0,0,w,h).data}}
+function psFlood(sx,sy,tol){var th=PS.th,w=th.w,h=th.h,d=th.d;sx=Math.max(0,Math.min(w-1,sx|0));sy=Math.max(0,Math.min(h-1,sy|0));
+ var r=0,g=0,b=0,n=0,x,y;for(y=Math.max(0,sy-2);y<=Math.min(h-1,sy+2);y++)for(x=Math.max(0,sx-2);x<=Math.min(w-1,sx+2);x++){var k=(y*w+x)*4;r+=d[k];g+=d[k+1];b+=d[k+2];n++}r/=n;g/=n;b/=n;
+ var T2=tol*tol,C2=Math.pow(tol*.35,2),F2=Math.pow(tol*2.4,2),sel=new Uint8Array(w*h),st=[sy*w+sx];sel[st[0]]=1;
+ while(st.length){var p=st.pop(),px=p%w,py=(p-px)/w,pk=p*4,nb=[px>0?p-1:-1,px<w-1?p+1:-1,py>0?p-w:-1,py<h-1?p+w:-1];
+  for(var j=0;j<4;j++){var q=nb[j];if(q<0||sel[q])continue;var qk=q*4,dr=d[qk]-r,dg=d[qk+1]-g,db=d[qk+2]-b,ds=dr*dr+dg*dg+db*db;
+   if(ds<=T2){sel[q]=1;st.push(q)}else if(ds<=F2){var er=d[qk]-d[pk],eg=d[qk+1]-d[pk+1],eb=d[qk+2]-d[pk+2];if(er*er+eg*eg+eb*eb<=C2){sel[q]=1;st.push(q)}}}}
+ return sel}
+function psMask(){if(!PS.taps.length||!PS.th){PS.fm=null;return}var th=PS.th,c=document.createElement("canvas");c.width=th.w;c.height=th.h;var x=c.getContext("2d"),id=x.createImageData(th.w,th.h),i,t;
+ for(t=0;t<PS.taps.length;t++){var s=PS.taps[t].sel;for(i=0;i<s.length;i++)if(s[i]){id.data[i*4+3]=255}}
+ x.putImageData(id,0,0);PS.fm=c}
+function psPick(q){if(!PS.rect||!PS.th)return;var R=PS.rect,tx=(q.x-R.x)/R.w*PS.th.w,ty=(q.y-R.y)/R.h*PS.th.h;if(tx<0||ty<0||tx>=PS.th.w||ty>=PS.th.h)return;
+ var tol=+$("pstt").value;PS.taps.push({x:tx,y:ty,tol:tol,sel:psFlood(tx,ty,tol)});psMask();psDraw()}
+function psPickMode(on){PS.pick=!!on;$("pstpk").setAttribute("aria-pressed",PS.pick);$("pstpk").classList.toggle("p",PS.pick);$("pstpk").textContent=PS.pick?"Done":"Tuck circle behind photo";$("pstfs").style.display=PS.pick?"block":"none";if(PS.rect)psDraw()}
+function psSetFile(f){if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){PS.img=i;PS.sc=1;PS.ox=0;PS.oy=0;PS.th=psThumb(i);PS.taps=[];PS.fm=null;psPickMode(false);psDraw();psHint();URL.revokeObjectURL(u)};i.onerror=function(){$("pstmsg").textContent="That photo could not be opened."};i.src=u}
 $("stkmk").onclick=function(){skFonts().then(function(){skDraw();psOpen()})};
 $("pstx").onclick=function(){$("pst").classList.remove("on")};
 $("pstph").onclick=function(){$("pstf").click()};
@@ -363,22 +381,25 @@ $("pstrs").onclick=function(){PS.sc=1;PS.ox=0;PS.oy=0;psDraw()};
  cv.addEventListener("pointerdown",function(e){if(!PS.img&&!PS.c)return;
   if(Object.keys(PS.ptr).length===0){var q=xy(e);PS.tgt=PS.c&&Math.hypot(q.x-PS.c.x,q.y-PS.c.y)<=PS.c.r?"c":"p"}
   if(PS.tgt==="p"&&!PS.img)return;
-  cv.setPointerCapture(e.pointerId);PS.ptr[e.pointerId]={x:e.clientX,y:e.clientY};if(Object.keys(PS.ptr).length===2){PS.d0=two();PS.s0=PS.sc;if(PS.c)PS.r0=PS.c.r}});
+  cv.setPointerCapture(e.pointerId);PS.ptr[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};if(Object.keys(PS.ptr).length===1)PS.multi=false;if(Object.keys(PS.ptr).length===2){PS.multi=true;PS.d0=two();PS.s0=PS.sc;if(PS.c)PS.r0=PS.c.r}});
  cv.addEventListener("pointermove",function(e){var p=PS.ptr[e.pointerId];if(!p)return;var n=Object.keys(PS.ptr).length,r=rate();
   if(n===1){var dx=(e.clientX-p.x)*r,dy=(e.clientY-p.y)*r;if(PS.tgt==="c"){PS.c.x+=dx;PS.c.y+=dy}else{PS.ox+=dx;PS.oy+=dy}}
   p.x=e.clientX;p.y=e.clientY;
   if(n>=2){var d=two();if(PS.d0>0&&d>0){if(PS.tgt==="c")setR(PS.r0*d/PS.d0);else PS.sc=Math.max(1,Math.min(6,PS.s0*d/PS.d0))}}
   psDraw()});
- function up(e){delete PS.ptr[e.pointerId];var k=Object.keys(PS.ptr);if(k.length===1){PS.d0=0}}
+ function up(e){var pp=PS.ptr[e.pointerId];if(e.type==="pointerup"&&pp&&PS.pick&&PS.tgt==="p"&&!PS.multi&&Object.keys(PS.ptr).length===1&&Math.hypot(e.clientX-pp.sx,e.clientY-pp.sy)<8)psPick(xy(e));delete PS.ptr[e.pointerId];var k=Object.keys(PS.ptr);if(k.length===1){PS.d0=0}}
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
  cv.addEventListener("wheel",function(e){e.preventDefault();var q=xy(e),f=e.deltaY<0?1.06:1/1.06;if(PS.c&&Math.hypot(q.x-PS.c.x,q.y-PS.c.y)<=PS.c.r)setR(PS.c.r*f);else if(PS.img)PS.sc=Math.max(1,Math.min(6,PS.sc*f));psDraw()},{passive:false});
  $("pstr").addEventListener("input",function(){if(PS.c){PS.c.r=+this.value;psDraw()}});
+ $("pstpk").onclick=function(){if(!PS.img){$("pstmsg").textContent="Choose the main photo first.";return}psPickMode(!PS.pick)};
+ $("pstpu").onclick=function(){PS.taps.pop();psMask();psDraw()};
+ $("pstt").addEventListener("input",function(){var t=PS.taps[PS.taps.length-1];if(!t)return;t.tol=+this.value;t.sel=psFlood(t.x,t.y,t.tol);psMask();psDraw()});
  $("pstci").onclick=function(){$("pstf2").click()};
- $("pstf2").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){var keep=PS.c;PS.c=keep?{img:i,x:keep.x,y:keep.y,r:keep.r}:{img:i,x:Math.round(PW*.77),y:Math.round(PH*.19),r:210};$("pstr").value=Math.round(PS.c.r);$("pstsz").style.display="block";$("pstcx").style.display="";$("pstci").textContent="Change circle photo";psDraw();URL.revokeObjectURL(u)};i.src=u};
- $("pstcx").onclick=function(){PS.c=null;$("pstsz").style.display="none";$("pstcx").style.display="none";$("pstci").textContent="Add circle photo";psDraw()};
+ $("pstf2").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){var keep=PS.c;PS.c=keep?{img:i,x:keep.x,y:keep.y,r:keep.r}:{img:i,x:Math.round(PW*.77),y:Math.round(PH*.19),r:210};$("pstr").value=Math.round(PS.c.r);$("pstsz").style.display="block";$("pstfr").style.display="block";$("pstcx").style.display="";$("pstci").textContent="Change circle photo";psDraw();URL.revokeObjectURL(u)};i.src=u};
+ $("pstcx").onclick=function(){PS.c=null;psPickMode(false);$("pstfr").style.display="none";$("pstsz").style.display="none";$("pstcx").style.display="none";$("pstci").textContent="Add circle photo";psDraw()};
 })();
-function psBlob(){return new Promise(function(r){$("pstc").toBlob(r,"image/png")})}
-function psFb(){$("pstmsg").textContent="Press and hold the image below to save it.";$("pstim").src=$("pstc").toDataURL("image/png");$("pstim").style.display="block"}
+function psBlob(){if(PS.pick)psPickMode(false);return new Promise(function(r){$("pstc").toBlob(r,"image/png")})}
+function psFb(){if(PS.pick)psPickMode(false);$("pstmsg").textContent="Press and hold the image below to save it.";$("pstim").src=$("pstc").toDataURL("image/png");$("pstim").style.display="block"}
 $("pstsh").onclick=function(){if(!PS.img){$("pstmsg").textContent="Choose a photo first.";return}
  psBlob().then(function(b){var f=new File([b],"valleyofaz-post.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e&&e.name!=="AbortError")psFb()})}else psFb()})};
