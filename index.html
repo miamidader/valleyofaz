@@ -152,8 +152,11 @@ details.info p{color:var(--muted);margin:8px 0 0}
  <div class="row"><button class="btn" id="pstph" type="button">Choose photo</button><button class="btn" id="pstrs" type="button">Reset photo</button></div>
  <input type="file" id="pstf" accept="image/*" hidden><input type="file" id="pstf2" accept="image/*" hidden>
  <div class="row"><button class="btn" id="pstci" type="button">Add circle photo</button><button class="btn" id="pstcx" type="button" style="display:none">Remove circle</button></div>
- <div id="pstfr" style="display:none;margin-top:14px"><div class="row" style="margin-top:0"><button class="btn" id="pstpk" type="button" aria-pressed="false">Tuck circle behind photo</button><button class="btn" id="pstpu" type="button" style="flex:none;padding:0 20px">Undo</button></div>
- <div id="pstfs" style="display:none;margin-top:10px"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700">Tap the part that should sit in front</div><div style="font-size:12px;color:var(--muted);margin-top:6px">Selection size</div><input id="pstt" type="range" min="12" max="100" value="42" aria-label="Selection size" style="width:100%;height:36px;accent-color:#C4F765"></div></div>
+ <div id="pstfr" style="display:none;margin-top:14px"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px">Put part of the photo in front of the circle</div>
+ <div class="row" style="margin-top:0"><button class="btn" id="pstau" type="button">Auto cut out (beta)</button><button class="btn" id="pstpa" type="button">Paste cutout</button></div>
+ <div class="row"><button class="btn" id="pstcf" type="button">Cutout file</button><button class="btn" id="pstcr" type="button" style="display:none">Remove cutout</button></div>
+ <input type="file" id="pstf3" accept="image/*" hidden>
+ <p id="pstch" style="font-size:13px;color:var(--muted);margin:8px 0 0">On iPhone: in Photos, touch and hold the subject, tap Copy, come back here and tap Paste cutout. Auto cut out tries it for you.</p></div>
  <div id="pstsz" style="display:none;margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700"><span>Circle size</span></div><input id="pstr" type="range" min="90" max="380" value="210" aria-label="Circle size" style="width:100%;height:36px;accent-color:#C4F765"></div>
  <div class="go"><button class="btn p" id="pstsh" type="button">Share</button><button class="btn" id="pstcp" type="button">Copy image</button></div>
  <p class="note" id="pstmsg" style="font-size:13px;color:var(--muted);margin:10px 0 0;min-height:18px"></p>
@@ -228,7 +231,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v23"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v24"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -334,7 +337,7 @@ $("stkcp").onclick=function(){var cv=$("stkc");
  function fb(){skMsg("Copy was blocked. Press and hold the image below to save it.");$("stkim").src=cv.toDataURL("image/png");$("stkim").style.display="block"}};
 
 /* ---------- post composer: photo + fade + logo + stacked headline ---------- */
-var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fd:45,c:null,tgt:"p",th:null,taps:[],fm:null,rect:null,pick:false,multi:false,oc:null,oc2:null};
+var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fd:45,c:null,tgt:"p",rect:null,multi:false,cut:null,cp:null,file:null};
 var PW=1080,PH=1440;
 window.__PS=PS;function psLogo(){if(PS.logo)return;var i=new Image();i.onload=function(){PS.logo=i;psDraw()};i.src="assets/wordmark.png"}
 function psGeom(){var hc=$("stkc"),hh=hc.height,top=PH-hh-20;return{hh:hh,top:top}}
@@ -345,43 +348,14 @@ function psDraw(){var cv=$("pstc"),c=cv.getContext("2d"),g=psGeom(),top=g.top;
  if(PS.img){psClamp(top);var s=psBase(top)*PS.sc,w=PS.img.width*s,h=PS.img.height*s;c.save();c.beginPath();c.rect(0,0,PW,PH);c.clip();PS.rect={x:PW/2+PS.ox-w/2,y:top/2+PS.oy-h/2,w:w,h:h};c.drawImage(PS.img,PS.rect.x,PS.rect.y,w,h);c.restore()}
  else{c.fillStyle="#1a1a1a";c.fillRect(0,0,PW,top);c.fillStyle="#777";c.font='600 44px Inter,sans-serif';c.textAlign="center";c.fillText("Choose a photo",PW/2,top/2);c.textAlign="left"}
  if(PS.c){var q=PS.c;q.x=Math.max(0,Math.min(PW,q.x));q.y=Math.max(0,Math.min(top,q.y));var cs=Math.max(2*q.r/q.img.width,2*q.r/q.img.height);c.save();c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.clip();c.drawImage(q.img,q.x-q.img.width*cs/2,q.y-q.img.height*cs/2,q.img.width*cs,q.img.height*cs);c.restore();c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.lineWidth=Math.max(6,q.r*.06);c.strokeStyle="#C4F765";c.stroke()}
-if(PS.c&&PS.fm&&PS.rect){var R=PS.rect,oc=PS.oc||(PS.oc=document.createElement("canvas"));oc.width=PW;oc.height=PH;var o=oc.getContext("2d");o.drawImage(PS.img,R.x,R.y,R.w,R.h);o.globalCompositeOperation="destination-in";o.drawImage(PS.fm,R.x,R.y,R.w,R.h);c.drawImage(oc,0,0)}
- if(PS.pick&&PS.fm&&PS.rect){var R2=PS.rect,t2=PS.oc2||(PS.oc2=document.createElement("canvas"));t2.width=PW;t2.height=PH;var o2=t2.getContext("2d");o2.fillStyle="#C4F765";o2.fillRect(0,0,PW,PH);o2.globalCompositeOperation="destination-in";o2.drawImage(PS.fm,R2.x,R2.y,R2.w,R2.h);c.globalAlpha=.45;c.drawImage(t2,0,0);c.globalAlpha=1}
+if(PS.c&&PS.cut&&PS.cp&&PS.rect&&PS.img){var R=PS.rect,k=R.w/PS.img.width;c.drawImage(PS.cut,R.x+PS.cp.x*k,R.y+PS.cp.y*k,PS.cut.width*PS.cp.s*k,PS.cut.height*PS.cp.s*k)}
  var fh=200,fd=PS.fd,fb=top+fd,gr=c.createLinearGradient(0,fb-fh,0,fb);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.55,"rgba(0,0,0,.72)");gr.addColorStop(1,"rgba(0,0,0,1)");
  c.fillStyle=gr;c.fillRect(0,fb-fh,PW,fh);c.fillStyle="#000";c.fillRect(0,fb,PW,PH-fb);
  if(PS.logo){var lw=150,lh=lw*PS.logo.height/PS.logo.width;c.drawImage(PS.logo,(PW-lw)/2,top-lh-4,lw,lh)}
  c.drawImage($("stkc"),0,top)}
 function psOpen(){psLogo();$("pstmsg").textContent="";$("pstim").style.display="none";$("pst").classList.add("on");$("pst").scrollTop=0;psDraw();psHint()}
 function psHint(){$("psth").textContent=PS.img?"Drag to move \u00b7 pinch to zoom \u00b7 touch the circle to move or resize it":"Choose a photo to start"}
-function psThumb(i){var k=720/Math.max(i.width,i.height),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,w,h);return{w:w,h:h,d:x.getImageData(0,0,w,h).data}}
-function psFlood(sx,sy,tol){var th=PS.th,w=th.w,h=th.h,d=th.d;sx=Math.max(0,Math.min(w-1,sx|0));sy=Math.max(0,Math.min(h-1,sy|0));
- var r=0,g=0,b=0,n=0,x,y;for(y=Math.max(0,sy-2);y<=Math.min(h-1,sy+2);y++)for(x=Math.max(0,sx-2);x<=Math.min(w-1,sx+2);x++){var k=(y*w+x)*4;r+=d[k];g+=d[k+1];b+=d[k+2];n++}r/=n;g/=n;b/=n;
- var T2=tol*tol,C2=Math.pow(tol*.35,2),F2=Math.pow(tol*2.4,2),sel=new Uint8Array(w*h),st=[sy*w+sx];sel[st[0]]=1;
- while(st.length){var p=st.pop(),px=p%w,py=(p-px)/w,pk=p*4,nb=[px>0?p-1:-1,px<w-1?p+1:-1,py>0?p-w:-1,py<h-1?p+w:-1];
-  for(var j=0;j<4;j++){var q=nb[j];if(q<0||sel[q])continue;var qk=q*4,dr=d[qk]-r,dg=d[qk+1]-g,db=d[qk+2]-b,ds=dr*dr+dg*dg+db*db;
-   if(ds<=T2){sel[q]=1;st.push(q)}else if(ds<=F2){var er=d[qk]-d[pk],eg=d[qk+1]-d[pk+1],eb=d[qk+2]-d[pk+2];if(er*er+eg*eg+eb*eb<=C2){sel[q]=1;st.push(q)}}}}
- return sel}
-function psBlur(a,w,h,r){var t=new Float32Array(w*h),o=new Float32Array(w*h),x,y,i,acc,n=2*r+1;
- for(y=0;y<h;y++){acc=0;for(i=-r;i<=r;i++)acc+=a[y*w+Math.max(0,Math.min(w-1,i))];for(x=0;x<w;x++){t[y*w+x]=acc/n;acc+=a[y*w+Math.min(w-1,x+r+1)]-a[y*w+Math.max(0,x-r)]}}
- for(x=0;x<w;x++){acc=0;for(i=-r;i<=r;i++)acc+=t[Math.max(0,Math.min(h-1,i))*w+x];for(y=0;y<h;y++){o[y*w+x]=acc/n;acc+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}
- return o}
-function psMask(){if(!PS.taps.length||!PS.th){PS.fm=null;return}var th=PS.th,w=th.w,h=th.h,N=w*h,u=new Uint8Array(N),i,t,x,y;
- for(t=0;t<PS.taps.length;t++){var sl=PS.taps[t].sel;for(i=0;i<N;i++)if(sl[i])u[i]=1}
- /* fill holes: anything not reachable from the border without crossing the selection becomes selected */
- var out=new Uint8Array(N),st=[];function seed(p){if(!u[p]&&!out[p]){out[p]=1;st.push(p)}}
- for(x=0;x<w;x++){seed(x);seed((h-1)*w+x)}for(y=0;y<h;y++){seed(y*w);seed(y*w+w-1)}
- while(st.length){var p=st.pop(),px=p%w,py=(p-px)/w;if(px>0)seed(p-1);if(px<w-1)seed(p+1);if(py>0)seed(p-w);if(py<h-1)seed(p+w)}
- var f=new Float32Array(N);for(i=0;i<N;i++)f[i]=out[i]?0:1;
- /* round off spurs and jaggies, then soften the edge */
- var rb=Math.max(3,Math.round(w/90)),b1=psBlur(f,w,h,rb);for(i=0;i<N;i++)b1[i]=b1[i]>.5?1:0;
- var b2=psBlur(b1,w,h,Math.max(1,Math.round(rb/3)));
- var c=document.createElement("canvas");c.width=w;c.height=h;var cx=c.getContext("2d"),id=cx.createImageData(w,h);
- for(i=0;i<N;i++){var v=(b2[i]-.2)/.6;v=v<0?0:v>1?1:v;id.data[i*4+3]=Math.round(255*v*v*(3-2*v))}
- cx.putImageData(id,0,0);PS.fm=c}
-function psPick(q){if(!PS.rect||!PS.th)return;var R=PS.rect,tx=(q.x-R.x)/R.w*PS.th.w,ty=(q.y-R.y)/R.h*PS.th.h;if(tx<0||ty<0||tx>=PS.th.w||ty>=PS.th.h)return;
- var tol=+$("pstt").value;PS.taps.push({x:tx,y:ty,tol:tol,sel:psFlood(tx,ty,tol)});psMask();psDraw()}
-function psPickMode(on){PS.pick=!!on;$("pstpk").setAttribute("aria-pressed",PS.pick);$("pstpk").classList.toggle("p",PS.pick);$("pstpk").textContent=PS.pick?"Done":"Tuck circle behind photo";$("pstfs").style.display=PS.pick?"block":"none";if(PS.rect)psDraw()}
-function psSetFile(f){if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){PS.img=i;PS.sc=1;PS.ox=0;PS.oy=0;PS.th=psThumb(i);PS.taps=[];PS.fm=null;psPickMode(false);psDraw();psHint();URL.revokeObjectURL(u)};i.onerror=function(){$("pstmsg").textContent="That photo could not be opened."};i.src=u}
+function psSetFile(f){if(!f)return;PS.file=f;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){PS.img=i;PS.sc=1;PS.ox=0;PS.oy=0;PS.cut=null;PS.cp=null;psCutUI();psDraw();psHint();URL.revokeObjectURL(u)};i.onerror=function(){$("pstmsg").textContent="That photo could not be opened."};i.src=u}
 $("stkmk").onclick=function(){skFonts().then(function(){skDraw();psOpen()})};
 $("pstx").onclick=function(){$("pst").classList.remove("on")};
 $("pstph").onclick=function(){$("pstf").click()};
@@ -401,19 +375,49 @@ $("pstrs").onclick=function(){PS.sc=1;PS.ox=0;PS.oy=0;psDraw()};
   p.x=e.clientX;p.y=e.clientY;
   if(n>=2){var d=two();if(PS.d0>0&&d>0){if(PS.tgt==="c")setR(PS.r0*d/PS.d0);else PS.sc=Math.max(1,Math.min(6,PS.s0*d/PS.d0))}}
   psDraw()});
- function up(e){var pp=PS.ptr[e.pointerId];if(e.type==="pointerup"&&pp&&PS.pick&&PS.tgt==="p"&&!PS.multi&&Object.keys(PS.ptr).length===1&&Math.hypot(e.clientX-pp.sx,e.clientY-pp.sy)<8)psPick(xy(e));delete PS.ptr[e.pointerId];var k=Object.keys(PS.ptr);if(k.length===1){PS.d0=0}}
+ function up(e){delete PS.ptr[e.pointerId];var k=Object.keys(PS.ptr);if(k.length===1){PS.d0=0}}
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
  cv.addEventListener("wheel",function(e){e.preventDefault();var q=xy(e),f=e.deltaY<0?1.06:1/1.06;if(PS.c&&Math.hypot(q.x-PS.c.x,q.y-PS.c.y)<=PS.c.r)setR(PS.c.r*f);else if(PS.img)PS.sc=Math.max(1,Math.min(6,PS.sc*f));psDraw()},{passive:false});
  $("pstr").addEventListener("input",function(){if(PS.c){PS.c.r=+this.value;psDraw()}});
- $("pstpk").onclick=function(){if(!PS.img){$("pstmsg").textContent="Choose the main photo first.";return}psPickMode(!PS.pick)};
- $("pstpu").onclick=function(){PS.taps.pop();psMask();psDraw()};
- $("pstt").addEventListener("input",function(){var t=PS.taps[PS.taps.length-1];if(!t)return;t.tol=+this.value;t.sel=psFlood(t.x,t.y,t.tol);psMask();psDraw()});
  $("pstci").onclick=function(){$("pstf2").click()};
  $("pstf2").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){var keep=PS.c;PS.c=keep?{img:i,x:keep.x,y:keep.y,r:keep.r}:{img:i,x:Math.round(PW*.77),y:Math.round(PH*.19),r:210};$("pstr").value=Math.round(PS.c.r);$("pstsz").style.display="block";$("pstfr").style.display="block";$("pstcx").style.display="";$("pstci").textContent="Change circle photo";psDraw();URL.revokeObjectURL(u)};i.src=u};
- $("pstcx").onclick=function(){PS.c=null;psPickMode(false);$("pstfr").style.display="none";$("pstsz").style.display="none";$("pstcx").style.display="none";$("pstci").textContent="Add circle photo";psDraw()};
+ $("pstcx").onclick=function(){PS.c=null;$("pstfr").style.display="none";$("pstsz").style.display="none";$("pstcx").style.display="none";$("pstci").textContent="Add circle photo";psDraw()};
 })();
-function psBlob(){if(PS.pick)psPickMode(false);return new Promise(function(r){$("pstc").toBlob(r,"image/png")})}
-function psFb(){if(PS.pick)psPickMode(false);$("pstmsg").textContent="Press and hold the image below to save it.";$("pstim").src=$("pstc").toDataURL("image/png");$("pstim").style.display="block"}
+
+/* ---------- cutout layer: a background-free copy of the main photo that sits in front of the circle ---------- */
+function psCutUI(){var on=!!PS.cut;$("pstcr").style.display=on?"":"none"}
+function psPx(img,w,h){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);return x.getImageData(0,0,w,h).data}
+function psSearch(L,scales,box){var iw=PS.img.width,ih=PS.img.height,cw=PS.cut.width,ch=PS.cut.height,m=L/Math.max(iw,ih),mw=Math.max(1,Math.round(iw*m)),mh=Math.max(1,Math.round(ih*m)),M=psPx(PS.img,mw,mh),best={e:1e18};
+ scales.forEach(function(s){var tw=Math.round(cw*m*s),th=Math.round(ch*m*s);if(tw<10||th<10||tw>mw||th>mh)return;
+  var C=psPx(PS.cut,tw,th),all=[],i;for(i=0;i<tw*th;i++)if(C[i*4+3]>235)all.push(i);if(all.length<40)return;
+  var step=Math.max(1,Math.floor(all.length/900)),sm=[];for(i=0;i<all.length;i+=step){var q=all[i];sm.push([q%tw,(q-q%tw)/tw,C[q*4],C[q*4+1],C[q*4+2]])}
+  var x0=0,x1=mw-tw,y0=0,y1=mh-th;if(box){x0=Math.max(0,Math.floor(box.x*m-box.p));x1=Math.min(mw-tw,Math.ceil(box.x*m+box.p));y0=Math.max(0,Math.floor(box.y*m-box.p));y1=Math.min(mh-th,Math.ceil(box.y*m+box.p))}
+  for(var oy=y0;oy<=y1;oy++)for(var ox=x0;ox<=x1;ox++){var e=0,n=sm.length,j;for(j=0;j<n;j++){var t=sm[j],k=((oy+t[1])*mw+ox+t[0])*4,dr=M[k]-t[2],dg=M[k+1]-t[3],db=M[k+2]-t[4];e+=dr*dr+dg*dg+db*db;if(e>best.e*n)break}
+   e/=n;if(e<best.e)best={e:e,x:ox/m,y:oy/m,s:s}}});
+ return best}
+function psAlign(){var iw=PS.img.width,ih=PS.img.height,cw=PS.cut.width,ch=PS.cut.height;
+ if(Math.abs(cw/iw-1)<.012&&Math.abs(ch/ih-1)<.012)return{x:0,y:0,s:iw/cw,e:0};
+ var sc=[],q;for(q=.3;q<=4.2;q*=1.1)sc.push(q);var r1=psSearch(150,sc);if(!r1.s)return null;
+ var r2=psSearch(450,[r1.s*.94,r1.s*.97,r1.s,r1.s*1.03,r1.s*1.06],{x:r1.x,y:r1.y,p:6});
+ return r2.s?r2:r1}
+function psTakeCut(blob){return new Promise(function(res,rej){var u=URL.createObjectURL(blob),i=new Image();i.onload=function(){URL.revokeObjectURL(u);res(i)};i.onerror=function(){rej(new Error("img"))};i.src=u})}
+function psUseCut(img){PS.cut=img;PS.cp=null;$("pstmsg").textContent="Lining it up with your photo…";
+ setTimeout(function(){var a=null;try{a=psAlign()}catch(e){}
+  if(!a||Math.sqrt(a.e/3)>48){PS.cut=null;PS.cp=null;psCutUI();psDraw();$("pstmsg").textContent="That cutout did not match the main photo. It has to be a cutout of the same photo.";return}
+  PS.cp=a;psCutUI();psDraw();$("pstmsg").textContent="Cutout added. The circle now sits behind it."},30)}
+function psNeed(){if(!PS.img){$("pstmsg").textContent="Choose the main photo first.";return false}if(!PS.c){$("pstmsg").textContent="Add the circle photo first.";return false}return true}
+$("pstcf").onclick=function(){if(psNeed())$("pstf3").click()};
+$("pstf3").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;psTakeCut(f).then(psUseCut,function(){$("pstmsg").textContent="That file could not be opened."})};
+$("pstpa").onclick=function(){if(!psNeed())return;
+ if(!navigator.clipboard||!navigator.clipboard.read){$("pstmsg").textContent="Pasting is not supported here. Use Cutout file instead.";return}
+ navigator.clipboard.read().then(function(items){var t=null,it=null;items.some(function(x){var ty=x.types.filter(function(y){return y.indexOf("image/")===0})[0];if(ty){it=x;t=ty;return true}});
+  if(!it){$("pstmsg").textContent="No image on the clipboard. Copy the subject from Photos first.";return}
+  return it.getType(t).then(psTakeCut).then(psUseCut)}).catch(function(){$("pstmsg").textContent="Could not paste. Allow Paste when asked, or use Cutout file."})};
+$("pstcr").onclick=function(){PS.cut=null;PS.cp=null;psCutUI();psDraw();$("pstmsg").textContent=""};
+$("pstau").onclick=function(){if(!psNeed()||!PS.file)return;var b=$("pstau");if(b.dataset.busy)return;b.dataset.busy=1;b.textContent="Cutting out…";$("pstmsg").textContent="First time downloads the cutout model, so it can take a minute.";
+ import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm").then(function(m){var fn=m.removeBackground||(m.default&&m.default.removeBackground)||m.default;return fn(PS.file)}).then(function(blob){return psTakeCut(blob)}).then(function(img){psUseCut(img)}).catch(function(){$("pstmsg").textContent="Auto cut out did not work here. Use Paste cutout instead."}).then(function(){delete b.dataset.busy;b.textContent="Auto cut out (beta)"})};
+function psBlob(){return new Promise(function(r){$("pstc").toBlob(r,"image/png")})}
+function psFb(){$("pstmsg").textContent="Press and hold the image below to save it.";$("pstim").src=$("pstc").toDataURL("image/png");$("pstim").style.display="block"}
 $("pstsh").onclick=function(){if(!PS.img){$("pstmsg").textContent="Choose a photo first.";return}
  psBlob().then(function(b){var f=new File([b],"valleyofaz-post.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e&&e.name!=="AbortError")psFb()})}else psFb()})};
