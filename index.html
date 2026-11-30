@@ -224,7 +224,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v19"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v20"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -330,9 +330,9 @@ $("stkcp").onclick=function(){var cv=$("stkc");
  function fb(){skMsg("Copy was blocked. Press and hold the image below to save it.");$("stkim").src=cv.toDataURL("image/png");$("stkim").style.display="block"}};
 
 /* ---------- post composer: photo + fade + logo + stacked headline ---------- */
-var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fm:30};
+var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fd:45};
 var PW=1080,PH=1440;
-function psLogo(){if(PS.logo)return;var i=new Image();i.onload=function(){PS.logo=i;psDraw()};i.src="assets/wordmark.png"}
+window.__PS=PS;function psLogo(){if(PS.logo)return;var i=new Image();i.onload=function(){PS.logo=i;psDraw()};i.src="assets/wordmark.png"}
 function psGeom(){var hc=$("stkc"),hh=hc.height,top=PH-hh-20;return{hh:hh,top:top}}
 function psBase(top){return PS.img?Math.max(PW/PS.img.width,top/PS.img.height):1}
 function psClamp(top){if(!PS.img)return;var s=psBase(top)*PS.sc,mx=Math.max(0,(PS.img.width*s-PW)/2),my=Math.max(0,(PS.img.height*s-top)/2);PS.ox=Math.max(-mx,Math.min(mx,PS.ox));PS.oy=Math.max(-my,Math.min(my,PS.oy))}
@@ -340,8 +340,8 @@ function psDraw(){var cv=$("pstc"),c=cv.getContext("2d"),g=psGeom(),top=g.top;
  c.fillStyle="#000";c.fillRect(0,0,PW,PH);
  if(PS.img){psClamp(top);var s=psBase(top)*PS.sc,w=PS.img.width*s,h=PS.img.height*s;c.save();c.beginPath();c.rect(0,0,PW,PH);c.clip();c.drawImage(PS.img,PW/2+PS.ox-w/2,top/2+PS.oy-h/2,w,h);c.restore()}
  else{c.fillStyle="#1a1a1a";c.fillRect(0,0,PW,top);c.fillStyle="#777";c.font='600 44px Inter,sans-serif';c.textAlign="center";c.fillText("Choose a photo",PW/2,top/2);c.textAlign="left"}
- var fh=200,gr=c.createLinearGradient(0,top-fh,0,top);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.55,"rgba(0,0,0,.72)");gr.addColorStop(1,"rgba(0,0,0,1)");
- c.fillStyle=gr;c.fillRect(0,top-fh,PW,fh);c.fillStyle="#000";c.fillRect(0,top,PW,PH-top);
+ var fh=200,fd=PS.fd,fb=top+fd,gr=c.createLinearGradient(0,fb-fh,0,fb);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.55,"rgba(0,0,0,.72)");gr.addColorStop(1,"rgba(0,0,0,1)");
+ c.fillStyle=gr;c.fillRect(0,fb-fh,PW,fh);c.fillStyle="#000";c.fillRect(0,fb,PW,PH-fb);
  if(PS.logo){var lw=150,lh=lw*PS.logo.height/PS.logo.width;c.drawImage(PS.logo,(PW-lw)/2,top-lh-4,lw,lh)}
  c.drawImage($("stkc"),0,top)}
 function psOpen(){psLogo();$("pstmsg").textContent="";$("pstim").style.display="none";$("pst").classList.add("on");$("pst").scrollTop=0;psDraw();psHint()}
