@@ -620,8 +620,8 @@
    "url": "https://www.azcentral.com/arc/outboundfeeds/rss/?outputType=xml",
    "group": "Outlet feed",
    "statewide": true,
-   "enabled": true,
-   "status": "untested"
+   "enabled": false,
+   "status": "disabled: feed blocked or not found"
   },
   {
    "id": "rss-phxmag",
@@ -638,8 +638,8 @@
    "url": "https://news.asu.edu/feed",
    "group": "Outlet feed",
    "statewide": true,
-   "enabled": true,
-   "status": "untested"
+   "enabled": false,
+   "status": "disabled: feed blocked or not found"
   },
   {
    "id": "rss-statepress",
@@ -647,8 +647,8 @@
    "url": "https://www.statepress.com/feed/",
    "group": "Outlet feed",
    "statewide": true,
-   "enabled": true,
-   "status": "untested"
+   "enabled": false,
+   "status": "disabled: feed blocked or not found"
   },
   {
    "id": "site-arizonasports",
