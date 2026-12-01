@@ -19,6 +19,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Fetch Instagram accounts (skipped until the secrets are added)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python scripts/fetch_instagram.py
+        continue-on-error: true
       - run: python scripts/fetch_feeds.py
       - name: Fetch On this day history
         run: python scripts/fetch_history.py

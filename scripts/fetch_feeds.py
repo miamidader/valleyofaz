@@ -354,6 +354,43 @@ def main():
             status["count"] += 1
         feed_status.append(status)
 
+    # Instagram posts pulled earlier in the same run by fetch_instagram.py (empty if it is not set up).
+    ig_path = ROOT / "data" / "instagram_raw.json"
+    if ig_path.exists():
+        try:
+            ig = json.loads(ig_path.read_text())
+        except ValueError:
+            ig = {}
+        for st in ig.get("status", []):
+            feed_status.append({"id": "ig-" + st["handle"], "name": "Instagram: @" + st["handle"], "group": "Instagram",
+                                "ok": st["ok"], "count": st["count"], "error": st.get("error", "")})
+        for post in ig.get("posts", []):
+            caption = clean(post.get("caption", ""), 600)
+            link = (post.get("permalink") or "").strip()
+            if not caption or not link:
+                continue
+            try:
+                published = parse_date(post.get("timestamp")) or run_time
+            except Exception:  # noqa: BLE001
+                published = run_time
+            if published < cutoff:
+                continue
+            first = re.split(r"(?<=[.!?])\s|\n", caption, maxsplit=1)
+            title = clean(first[0], 200)
+            summary = clean(caption[len(first[0]):], 300) if len(first) > 1 else ""
+            if len(title) < 12:
+                title = clean(caption, 200)
+            source = "@" + post["handle"] + " (Instagram)"
+            item_id = hashlib.sha1(link.encode()).hexdigest()[:16]
+            blob = title + " " + summary
+            cities_found = tag_cities(blob, matchers, post.get("city")) or ["Arizona"]
+            collected[item_id] = {
+                "id": item_id, "title": title, "link": link, "summary": summary, "source": source, "feed": "ig-" + post["handle"],
+                "group": "Instagram", "cities": cities_found, "breaking": is_breaking(title, breaking_words),
+                "cat": categorize(title + " " + summary, source), "published": published.isoformat(),
+                "first_seen": previous.get(item_id, {}).get("first_seen", run_time.isoformat()),
+            }
+
     # Keep recent items from earlier runs even if a feed no longer lists them.
     for item_id, item in previous.items():
         if item_id not in collected:
