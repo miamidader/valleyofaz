@@ -337,7 +337,7 @@ $("stkcp").onclick=function(){var cv=$("stkc");
  function fb(){skMsg("Copy was blocked. Press and hold the image below to save it.");$("stkim").src=cv.toDataURL("image/png");$("stkim").style.display="block"}};
 
 /* ---------- post composer: photo + fade + logo + stacked headline ---------- */
-var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fd:45,c:null,tgt:"p",rect:null,multi:false,cut:null,cp:null,file:null};
+var PS={img:null,sc:1,ox:0,oy:0,logo:null,ptr:{},d0:0,s0:1,fd:100,c:null,tgt:"p",rect:null,multi:false,cut:null,cp:null,file:null};
 var PW=1080,PH=1440;
 window.__PS=PS;function psLogo(){if(PS.logo)return;var i=new Image();i.onload=function(){PS.logo=i;psDraw()};i.src="assets/wordmark.png"}
 function psGeom(){var hc=$("stkc"),hh=hc.height,top=PH-hh-20;return{hh:hh,top:top}}
@@ -349,7 +349,7 @@ function psDraw(){var cv=$("pstc"),c=cv.getContext("2d"),g=psGeom(),top=g.top;
  else{c.fillStyle="#1a1a1a";c.fillRect(0,0,PW,top);c.fillStyle="#777";c.font='600 44px Inter,sans-serif';c.textAlign="center";c.fillText("Choose a photo",PW/2,top/2);c.textAlign="left"}
  if(PS.c){var q=PS.c;q.x=Math.max(0,Math.min(PW,q.x));q.y=Math.max(0,Math.min(top,q.y));var cs=Math.max(2*q.r/q.img.width,2*q.r/q.img.height);c.save();c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.clip();c.drawImage(q.img,q.x-q.img.width*cs/2,q.y-q.img.height*cs/2,q.img.width*cs,q.img.height*cs);c.restore();c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.lineWidth=Math.max(6,q.r*.06);c.strokeStyle="#C4F765";c.stroke()}
 if(PS.c&&PS.cut&&PS.cp&&PS.rect&&PS.img){var R=PS.rect,k=R.w/PS.img.width;c.drawImage(PS.cut,R.x+PS.cp.x*k,R.y+PS.cp.y*k,PS.cut.width*PS.cp.s*k,PS.cut.height*PS.cp.s*k)}
- var fh=200,fd=PS.fd,fb=top+fd,gr=c.createLinearGradient(0,fb-fh,0,fb);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.55,"rgba(0,0,0,.72)");gr.addColorStop(1,"rgba(0,0,0,1)");
+ var fh=230,fd=PS.fd,fb=top+fd,gr=c.createLinearGradient(0,fb-fh,0,fb),gi,gt;for(gi=0;gi<=14;gi++){gt=gi/14;gr.addColorStop(gt,"rgba(0,0,0,"+(gt*gt*gt*(gt*(6*gt-15)+10)).toFixed(4)+")")}
  c.fillStyle=gr;c.fillRect(0,fb-fh,PW,fh);c.fillStyle="#000";c.fillRect(0,fb,PW,PH-fb);
  if(PS.logo){var lw=150,lh=lw*PS.logo.height/PS.logo.width;c.drawImage(PS.logo,(PW-lw)/2,top-lh-4,lw,lh)}
  c.drawImage($("stkc"),0,top)}
