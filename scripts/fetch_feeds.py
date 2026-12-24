@@ -143,6 +143,18 @@ OPEN_NOUNS = ["restaurant", "bar ", "cafe", "café", "coffee", "brewery", "tapro
 NOT_OPEN = ["opens fire", "open enrollment", "open records", "open meeting", "opens investigation", "opened fire", "open season", "opens up about", "opening statement", "opening kickoff", "opening night"]
 
 
+NEG_WORDS = ["shot", "shooting", "killed", "dead", "death", "died", "dies", "fatal", "homicide", "murder", "arrest", "suspect", "stabbing", "charged", "sentenced", "indicted", "crash", "collision", "injured", "victim", "missing", "explosion", "standoff", "lawsuit", "sued", "fraud", "scam", "overdose", "abuse", "assault", "robbery", "burglary", "threat", "evacuat", "wildfire", "recall", "warning", "warns", "closure", "closes", "closing", "layoff", "bankruptcy", "eviction", "shutdown"]
+DEV_WORDS = ["development", "developer", "redevelop", "groundbreaking", "breaks ground", "broke ground", "under construction", "construction begins", "construction of", "new construction", "rezon", "master-planned", "master planned", "planned community", "mixed-use", "apartment complex", "new apartments", "housing project", "affordable housing", "site plan", "new campus", "stadium", "arena", "new data center", "data center campus", "manufacturing plant", "chip plant", "semiconductor", "industrial park", "light rail extension", "streetcar", "new park", "new library", "new station", "new terminal", "downtown revitalization", "revitaliz", "master plan", "general plan", "approves plan", "approved plan", "homebuilder", "new neighborhood", "entertainment district", "new city hall", "new fire station", "new police station", "new school", "new hospital", "expansion project"]
+GOOD_WORDS = ["donat", "volunteer", "reunite", "adoption event", "adoptable", "celebrat", "honored", "honors", "award-winning", "wins award", "receives award", "milestone", "record-breaking", "scholarship", "graduat", "hero", "kindness", "toy drive", "food drive", "fundrais", "giving back", "giveaway", "inspir", "tradition", "festival", "holiday lights", "lights up", "named best", "best place", "best city", "thrive", "generous", "charity", "nonprofit", "mentor", "free meals", "free event", "cleanup", "clean-up", "beautif", "new home for"]
+
+
+LOCAL_MARKERS = ["arizona", "phoenix", "maricopa", "valley", "sky harbor", "asu ", " az ", "mesa", "chandler", "gilbert", "scottsdale", "tempe", "glendale", "peoria", "goodyear", "avondale", "buckeye", "queen creek", "fountain hills", "paradise valley", "el mirage", "litchfield park", "tolleson", "cave creek", "carefree", "youngtown", "sun city", "laveen", "ahwatukee", "anthem"]
+
+
+def has_any(low, words):
+    return any(w in low for w in words)
+
+
 def is_opening(low):
     if any(w in low for w in NOT_OPEN):
         return False
@@ -162,8 +174,15 @@ def categorize(text, source=""):
     low = text.lower()
     if source.lower() in SPORTS_SOURCES or any(w in low for w in SPORTS_WORDS):
         return "Sports"
+    local = has_any(" " + low + " ", LOCAL_MARKERS)
+    neg = has_any(low, NEG_WORDS)
+    dev_text = low.replace("developmental", "")
+    if local and not neg and has_any(dev_text, DEV_WORDS):
+        return "Development"
     if is_opening(low):
         return "Openings"
+    if local and not neg and has_any(low, GOOD_WORDS):
+        return "Good News"
     for name, words in CATEGORIES:
         if any(w in low for w in words):
             return name
@@ -185,7 +204,7 @@ def norm_title(title):
 
 STOP = set("a an the of in on at to for and or but with as by from is are was were be been after before over into near amid says say said new via vs his her its their who what how why".split())
 LOCAL_OUTLETS = ["abc15", "azfamily", "az family", "12news", "fox 10", "ktar", "azcentral", "arizona republic", "phoenix new times", "axios", "kjzz", "cbs news 5", "kpnx", "kpho", "city of ", "police", "fire department", "arizona mirror", "arizona sports", "cronkite", "phoenix magazine", "asu news", "state press", "phoenix business journal", "az big media", "ahwatukee", "arizona pbs", "valley metro", "adot", "maricopa county"]
-CAT_WEIGHT = {"Crime & Safety": 14, "Roads & Weather": 10, "Openings": 12, "Government": 8, "Community": 6, "Sports": 4}
+CAT_WEIGHT = {"Development": 16, "Good News": 14, "Openings": 12, "Crime & Safety": 8, "Roads & Weather": 6, "Government": 8, "Community": 6, "Sports": 4}
 HIGH_WORDS = ["shot", "shooting", "killed", "dead", "death", "homicide", "murder", "explosion", "standoff", "evacuat", "missing", "amber alert", "stabbing", "wildfire", "drowning", "crash", "chase", "barricade"]
 HOOK_WORDS = ["video", "caught on camera", "viral", "shocking", "surprising", "first", "record", "rare", "mystery", "discover", "rescued", "dog", "kids", "child", "baby", "massive", "huge", "closing", "closes", "opens", "opening", "free", "warning", "warns"]
 
@@ -216,9 +235,11 @@ def base_score(item):
         score += min((len(outlets) - 1) * 8, 40)
         why.append(f"Covered by {len(outlets)} outlets")
     score += CAT_WEIGHT.get(item["cat"], 6)
+    if item["cat"] in ("Development", "Good News"):
+        why.append("City development" if item["cat"] == "Development" else "Positive story")
     low = item["title"].lower()
     if any(w in low for w in HIGH_WORDS):
-        score += 10
+        score += 4
         why.append("Urgent or high-stakes wording")
     if any(w in low for w in HOOK_WORDS):
         score += 6
@@ -319,7 +340,7 @@ def main():
             if not title or not link:
                 continue
             source = feed["name"]
-            if feed["id"].startswith(("gn-", "open-", "site-", "topic-", "off-")):
+            if feed["id"].startswith(("gn-", "open-", "site-", "topic-", "off-", "dev-", "good-")):
                 title, outlet = split_google_source(title)
                 source = outlet or "Google News"
             summary = clean(raw["summary"])

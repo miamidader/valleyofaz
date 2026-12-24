@@ -165,7 +165,7 @@ details.info p{color:var(--muted);margin:8px 0 0}
 <script>
 (function(){
 var HIST=null,DATA=null,view="brief",cat="All",city="All",sort="hot",open=null,limit=40,sheet=false;
-var CATS=["All","Crime & Safety","Roads & Weather","Government","Openings","Sports","Community"];
+var CATS=["All","Development","Good News","Openings","Government","Community","Sports","Crime & Safety","Roads & Weather"];
 var BRIEF=10;
 var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
@@ -259,7 +259,14 @@ function render(){
    if(hi.length&&cat==="All"&&city==="All"){var t=el("button","teaser");t.type="button";t.appendChild(el("b","","On this day \u00B7 "+HIST.label));t.appendChild(el("span","",hi[0].year+": "+hi[0].text));t.onclick=function(){view="history";render();window.scrollTo(0,0)};out.appendChild(t)}
    f.sort(function(a,b){return b._s-a._s||when(b)-when(a)});
    if(!f.length)out.appendChild(el("div","empty","Nothing here yet. Try Reset in Filters."));
-   var l=el("div","list");f.slice(0,BRIEF).forEach(function(i,k){l.appendChild(rowEl(i,k+1))});out.appendChild(l);
+   var shown=f.slice(0,BRIEF);
+   if(cat==="All"&&city==="All"){var want={"Development":3,"Good News":3};
+    Object.keys(want).forEach(function(c){var have=shown.filter(function(i){return i.cat===c}).length;if(have>=want[c])return;
+     f.slice(BRIEF).filter(function(i){return i.cat===c&&hrs(i)<=72}).slice(0,want[c]-have).forEach(function(x){
+      for(var k=shown.length-1;k>=0;k--){if(shown[k].cat!=="Development"&&shown[k].cat!=="Good News"){shown.splice(k,1);break}}
+      shown.push(x)})});
+    shown.sort(function(a,b){return b._s-a._s||when(b)-when(a)})}
+   var l=el("div","list");shown.forEach(function(i,k){l.appendChild(rowEl(i,k+1))});out.appendChild(l);
    if(f.length>BRIEF){var mb=el("button","more","Browse all "+f.length+" stories");mb.type="button";mb.onclick=function(){view="browse";render();window.scrollTo(0,0)};out.appendChild(mb)}
   } else {
    var s2=el("div","sec");s2.appendChild(el("p","",f.length+" stories"));

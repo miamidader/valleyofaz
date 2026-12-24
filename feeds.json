@@ -910,6 +910,46 @@
    "statewide": true,
    "enabled": true,
    "status": "untested"
+  },
+  {
+   "id": "dev-0",
+   "name": "Google News: City development, approvals and plans",
+   "url": "https://news.google.com/rss/search?q=%28council+OR+planning%29+%28approves+OR+approved+OR+plans+OR+proposed%29+%28development+OR+housing+OR+%22mixed-use%22+OR+park+OR+library+OR+campus%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-1",
+   "name": "Google News: Construction, jobs and new investment",
+   "url": "https://news.google.com/rss/search?q=%28construction+OR+%22new+plant%22+OR+%22new+headquarters%22+OR+expansion+OR+investment+OR+%22new+jobs%22%29+%28development+OR+facility+OR+campus+OR+factory%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2",
+   "name": "Google News: Infrastructure, parks and transit projects",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-0",
+   "name": "Google News: Good news and giving back",
+   "url": "https://news.google.com/rss/search?q=%28donates+OR+donation+OR+volunteers+OR+%22toy+drive%22+OR+%22food+drive%22+OR+fundraiser+OR+%22surprises%22+OR+%22reunited%22+OR+%22honored%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-1",
+   "name": "Google News: Awards, milestones and best-of lists",
+   "url": "https://news.google.com/rss/search?q=%28award+OR+milestone+OR+%22named+best%22+OR+ranked+OR+%22top+10%22+OR+celebrates+OR+scholarship+OR+graduates%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
   }
  ]
 }
