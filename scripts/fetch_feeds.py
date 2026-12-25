@@ -425,6 +425,12 @@ def main():
         del collected[item_id]
     for item in collected.values():
         item["cat"] = categorize(item["title"] + " " + item.get("summary", ""), item.get("source", ""))
+        # Stories found by the development searches count as Development even when the headline has none of the keywords
+        # (for example "Culdesac Mesa is moving closer to reality"), as long as they are about the Valley and not a tragedy.
+        low = (item["title"] + " " + item.get("summary", "")).lower()
+        if (item["cat"] == "Community" and str(item.get("feed", "")).startswith("dev-")
+                and not has_any(low, NEG_WORDS) and (item.get("cities") or has_any(" " + low + " ", LOCAL_MARKERS))):
+            item["cat"] = "Development"
 
     items = cluster_and_score(list(collected.values()))[:MAX_ITEMS]
 

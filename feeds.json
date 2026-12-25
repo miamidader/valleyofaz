@@ -950,6 +950,62 @@
    "group": "News search",
    "enabled": true,
    "status": "untested"
+  },
+  {
+   "id": "dev-3",
+   "name": "Outlet: AZ Big Media real estate",
+   "url": "https://news.google.com/rss/search?q=site%3Aazbigmedia.com+%28development+OR+%22breaks+ground%22+OR+groundbreaking+OR+rezoning+OR+apartments+OR+%22mixed-use%22+OR+%22master-planned%22+OR+construction+OR+redevelopment%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-4",
+   "name": "Outlet: AZ Builder (Azbex)",
+   "url": "https://news.google.com/rss/search?q=site%3Aazbex.com+%28development+OR+%22breaks+ground%22+OR+groundbreaking+OR+rezoning+OR+apartments+OR+%22mixed-use%22+OR+%22master-planned%22+OR+construction+OR+redevelopment%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-5",
+   "name": "Outlet: Construction Review",
+   "url": "https://news.google.com/rss/search?q=site%3Aconstructionreviewonline.com+Arizona+when%3A14d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-6",
+   "name": "Outlet: Bisnow Phoenix",
+   "url": "https://news.google.com/rss/search?q=site%3Abisnow.com+Phoenix+OR+Arizona+OR+Mesa+OR+Tempe+OR+Scottsdale+when%3A14d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-7",
+   "name": "Outlet: Phoenix Business Journal development",
+   "url": "https://news.google.com/rss/search?q=site%3Abizjournals.com%2Fphoenix+%28development+OR+%22breaks+ground%22+OR+groundbreaking+OR+rezoning+OR+apartments+OR+%22mixed-use%22+OR+%22master-planned%22+OR+construction+OR+redevelopment%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8",
+   "name": "Google News: Council votes on projects",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-9",
+   "name": "Outlet: Axios Phoenix and Mesa development",
+   "url": "https://news.google.com/rss/search?q=site%3Aaxios.com%2Flocal+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+%28development+OR+housing+OR+rezoning+OR+construction%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
   }
  ]
 }
