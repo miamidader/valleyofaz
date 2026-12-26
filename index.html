@@ -60,6 +60,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .also{font-size:13px;color:var(--muted);margin:0 0 12px}
 .also a{color:var(--accent);text-decoration:none;margin-right:10px;white-space:nowrap}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
+.prbox{margin-top:12px}.prbox textarea{width:100%;min-height:150px;background:var(--card);border:1px solid #2f2f2f;border-radius:14px;color:var(--ink);font:inherit;font-size:14px;line-height:1.4;padding:12px;resize:vertical;margin-bottom:10px}
 .btn{height:44px;padding:0 18px;border-radius:22px;border:1px solid #3a3a3a;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .more{display:block;width:calc(100% - 40px);margin:16px 20px 0;height:48px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:var(--accent);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
@@ -186,6 +187,17 @@ function metaLine(i){
  var m=el("div","meta");m.appendChild(el("span","city",label(i)));
  var n=(i.outlets||1);m.appendChild(el("span","",i.source+(n>1?" +"+(n-1)+" more":"")));
  m.appendChild(el("span","",ago(i.latest||i.published)));if(cat==="All")m.appendChild(el("span","",i.cat));return m}
+function promptText(i){
+ var out=[],seen={};[i.source].concat((i.members||[]).map(function(m){return m.source})).forEach(function(x){var k=(x||"").toLowerCase();if(x&&!seen[k]&&out.length<5){seen[k]=1;out.push(x)}});
+ var data="Headline: "+i.title+(i.summary?"\nSummary: "+i.summary:"")+(i.cities&&i.cities.length?"\nCity: "+i.cities.join(", "):"")+(out.length?"\nCovered by: "+out.join(", "):"")+"\nLink: "+i.link;
+ return "Create an all caps instagram headline for my Phoenix metropolitan area based news account and use this data to write an article that does not link to any news source affiliation (give it a Phoenix area-centric point of view). Don\u2019t overstate \u201cPhoenix\u201d unless it is part of the article. Make the article 2 very short paragraphs depending on how much data is given. No bullets or sub- headers. No em dashes. No emojis. The article does not need to be all caps:\n\n"+data}
+function promptBox(i){
+ var b=el("div","prbox");b.style.display="none";
+ var ta=document.createElement("textarea");ta.rows=10;ta.value=promptText(i);ta.setAttribute("aria-label","ChatGPT prompt");b.appendChild(ta);
+ var a=el("div","acts"),c=el("button","btn p","Copy prompt");c.type="button";c.onclick=function(){copy(ta.value,c)};a.appendChild(c);
+ var g=el("a","btn","Open ChatGPT");g.href="https://chatgpt.com/?q="+encodeURIComponent(ta.value);g.target="_blank";g.rel="noopener";a.appendChild(g);
+ var ig=el("a","btn","Open Instagram");ig.href="https://www.instagram.com/";ig.target="_blank";ig.rel="noopener";a.appendChild(ig);
+ b.appendChild(a);b._ta=ta;return b}
 function detail(i){
  var d=el("div","detail");
  if(i.summary)d.appendChild(el("p","",i.summary));
@@ -197,7 +209,9 @@ function detail(i){
  var o=el("a","btn","Open story");o.href=safe(i.link);o.target="_blank";o.rel="noopener";ac.appendChild(o);
  var cl=el("button","btn","Copy link");cl.type="button";cl.onclick=function(){copy(i.link,cl)};ac.appendChild(cl);
  var sk=el("button","btn","Stack headline");sk.type="button";sk.onclick=function(){openStack(i.title)};ac.insertBefore(sk,o);
- d.appendChild(ac);return d}
+ var pb=promptBox(i),pt=el("button","btn","ChatGPT prompt");pt.type="button";
+ pt.onclick=function(){var show=pb.style.display==="none";pb.style.display=show?"block":"none";if(show)copy(pb._ta.value,pt)};ac.appendChild(pt);
+ d.appendChild(ac);d.appendChild(pb);return d}
 function rowEl(i,n,mode){
  var s=i._s,w=el("div","item"+(open===i.id?" open":"")),r=el("button","row");r.type="button";r.setAttribute("aria-expanded",open===i.id);r.style.setProperty("--c",col(s));
  if(mode==="age")r.appendChild(el("span","rank age",short(i.latest||i.published)));else r.appendChild(el("span","rank"+(n<=3?" top":""),String(n)));
