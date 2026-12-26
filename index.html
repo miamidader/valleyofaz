@@ -120,6 +120,25 @@ details.info p{color:var(--muted);margin:8px 0 0}
 .pst .go{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .pst .go .btn{justify-content:center;height:54px;border-radius:27px;font-size:16px}
 .pst img.fb{display:none;width:100%;margin-top:12px;border-radius:10px}
+
+.std{position:fixed;inset:0;z-index:35;background:#0a0a0a;overflow:auto;display:none;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(24px + env(safe-area-inset-bottom))}
+.std.on{display:block}.std .in{max-width:520px;margin:0 auto}
+.std .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.std .top b{font-family:var(--display);font-weight:400;letter-spacing:.06em;color:var(--accent);font-size:16px}
+.std .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.std .steps button{background:none;border:0;border-top:3px solid #242424;color:var(--muted);font:inherit;font-size:12px;font-weight:600;padding:8px 0 4px;text-align:left;cursor:pointer;min-height:44px}
+.std .steps button.d{border-top-color:var(--accent);color:var(--accent)}.std .steps button.c{border-top-color:var(--accent);color:var(--ink);font-weight:700}
+.std h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1.08;margin:10px 0 12px}
+.std .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 8px}
+.std textarea{width:100%;background:var(--card);border:1px solid #2f2f2f;border-radius:14px;color:var(--ink);font:inherit;font-size:15px;line-height:1.5;padding:12px 14px;resize:vertical}
+.std textarea.hd{font-weight:600;text-transform:uppercase;min-height:84px;font-size:16px}
+.std .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.std .box p{font-size:13px;line-height:1.45;color:var(--muted);margin:0 0 10px}
+.std .big{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.std .big .btn{justify-content:center;height:52px;border-radius:26px;font-size:16px}
+.std .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;letter-spacing:.04em}
+.std .sum{font-size:15px;line-height:1.5;color:#d4d4d4}
+.std .prev{width:100%;border-radius:10px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -131,6 +150,7 @@ details.info p{color:var(--muted);margin:8px 0 0}
 </div>
 <nav class="nav" aria-label="Sections"><div class="in" id="nav"></div></nav>
 <div id="layer"></div>
+<div class="std" id="std" role="dialog" aria-label="Story studio"></div>
 <div class="stk" id="stk" role="dialog" aria-label="Headline stacker"><div class="in">
  <div class="top"><h2>Headline stacker</h2><button class="btn" id="stkx" type="button">Done</button></div>
  <textarea id="stkt" aria-label="Headline" rows="3"></textarea>
@@ -198,6 +218,55 @@ function promptBox(i){
  var g=el("a","btn","Open ChatGPT");g.href="https://chatgpt.com/?q="+encodeURIComponent(ta.value);g.target="_blank";g.rel="noopener";a.appendChild(g);
  var ig=el("a","btn","Open Instagram");ig.href="https://www.instagram.com/";ig.target="_blank";ig.rel="noopener";a.appendChild(ig);
  b.appendChild(a);b._ta=ta;return b}
+
+/* ---------- story studio: Story > Article > Image > Post ---------- */
+var ST={i:null,step:0,head:"",art:""};
+function stKey(){return "va_draft_"+ST.i.id}
+function stSave(){try{localStorage.setItem(stKey(),JSON.stringify({h:ST.head,a:ST.art}))}catch(e){}}
+function stLoad(){ST.head="";ST.art="";try{var d=JSON.parse(localStorage.getItem(stKey())||"null");if(d){ST.head=d.h||"";ST.art=d.a||""}}catch(e){}}
+function parseAnswer(t){
+ t=(t||"").replace(/\*\*/g,"").replace(/\r/g,"").trim();if(!t)return null;
+ var h=t.match(/^\s*headline\s*:\s*(.+)$/im),a=t.match(/^\s*article\s*:\s*([\s\S]+)$/im);
+ if(h&&a)return{h:h[1].trim(),a:a[1].trim()};
+ var parts=t.split(/\n\s*\n/);var first=parts[0].replace(/^["\u201C]|["\u201D]$/g,"").trim();
+ if(parts.length>1&&first.length<160&&first===first.toUpperCase())return{h:first,a:parts.slice(1).join("\n\n").trim()};
+ var lines=t.split("\n");if(lines.length>1&&lines[0].length<160&&lines[0]===lines[0].toUpperCase()&&/[A-Z]/.test(lines[0]))return{h:lines[0].trim(),a:lines.slice(1).join("\n").trim()};
+ return{h:"",a:t}}
+function openStudio(i){ST.i=i;stLoad();ST.step=0;$("std").classList.add("on");$("std").scrollTop=0;stRender()}
+function stGo(n){ST.step=n;$("std").scrollTop=0;stRender()}
+function stRender(){
+ var i=ST.i,root=$("std");root.textContent="";var w=el("div","in");root.appendChild(w);
+ var top=el("div","top"),x=el("button","btn","Close");x.type="button";x.onclick=function(){$("std").classList.remove("on")};top.appendChild(x);top.appendChild(el("b","","VALLEY OF AZ"));top.appendChild(el("span",""));w.appendChild(top);
+ var st=el("div","steps");["1 Story","2 Article","3 Image","4 Post"].forEach(function(t,n){var b=el("button",n<ST.step?"d":n===ST.step?"c":"",t);b.type="button";b.onclick=function(){stGo(n)};st.appendChild(b)});w.appendChild(st);
+ var head=ST.head||i.title,big=el("div","big");
+ if(ST.step===0){
+  var t=el("span","tag",(i.cat||"").toUpperCase()+(i.cities&&i.cities.length?" \u00B7 "+i.cities[0].toUpperCase():""));w.appendChild(t);
+  w.appendChild(el("h3","",i.title));w.appendChild(metaLine(i));
+  if(i.summary){var sm=el("p","sum",i.summary);sm.style.marginTop="12px";w.appendChild(sm)}
+  var ol=el("a","btn","Open story");ol.href=safe(i.link);ol.target="_blank";ol.rel="noopener";big.appendChild(ol);
+  var nx=el("button","btn p","Next: Article \u203A");nx.type="button";nx.onclick=function(){stGo(1)};big.appendChild(nx);w.appendChild(big)}
+ else if(ST.step===1){
+  var bx=el("div","box");bx.appendChild(el("p","","Step 1. Your prompt is filled in with this story\u2019s facts. Tap below to copy it and open ChatGPT, then copy ChatGPT\u2019s answer."));
+  var og=el("button","btn p","Copy prompt + open ChatGPT");og.type="button";og.style.cssText="width:100%;justify-content:center;height:50px";
+  og.onclick=function(){var u="https://chatgpt.com/?q="+encodeURIComponent(promptText(i));copy(promptText(i),og);window.open(u,"_blank","noopener")};bx.appendChild(og);w.appendChild(bx);
+  var bp=el("div","box");bp.appendChild(el("p","","Step 2. Come back and paste the answer. The headline and article fill in by themselves."));
+  var pb=el("button","btn","Paste from clipboard");pb.type="button";pb.style.cssText="width:100%;justify-content:center;height:50px";
+  function fill(txt){var r=parseAnswer(txt);if(!r)return false;if(r.h)ST.head=r.h;ST.art=r.a;stSave();stRender();return true}
+  pb.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){if(!fill(t))pb.textContent="Clipboard is empty"},function(){pb.textContent="Blocked. Paste into the box below"})}else pb.textContent="Paste into the box below"};bp.appendChild(pb);
+  var pa=document.createElement("textarea");pa.rows=3;pa.placeholder="Or paste ChatGPT\u2019s answer here";pa.setAttribute("aria-label","Paste ChatGPT answer");pa.style.marginTop="10px";pa.addEventListener("input",function(){if(pa.value.trim().length>20)fill(pa.value)});bp.appendChild(pa);w.appendChild(bp);
+  w.appendChild(el("div","lbl","Headline"));var h=document.createElement("textarea");h.className="hd";h.rows=2;h.value=ST.head;h.placeholder=i.title;h.setAttribute("aria-label","Headline");h.addEventListener("input",function(){ST.head=h.value;stSave()});w.appendChild(h);
+  w.appendChild(el("div","lbl","Article (editable)"));var a=document.createElement("textarea");a.rows=9;a.value=ST.art;a.setAttribute("aria-label","Article");a.addEventListener("input",function(){ST.art=a.value;stSave()});w.appendChild(a);
+  var nx2=el("button","btn p","Next: Image \u203A");nx2.type="button";nx2.onclick=function(){stGo(2)};big.appendChild(nx2);w.appendChild(big)}
+ else if(ST.step===2){
+  w.appendChild(el("div","lbl","Headline for the image"));w.appendChild(el("h3","",head));
+  var bx2=el("div","box");bx2.appendChild(el("p","","Stack the headline, pick your photo, and save the finished image. Then come back here for the caption."));
+  var mk=el("button","btn p","Make the image");mk.type="button";mk.style.cssText="width:100%;justify-content:center;height:50px";mk.onclick=function(){openStack(head)};bx2.appendChild(mk);w.appendChild(bx2);
+  var nx3=el("button","btn p","Next: Post \u203A");nx3.type="button";nx3.onclick=function(){stGo(3)};big.appendChild(nx3);w.appendChild(big)}
+ else{
+  w.appendChild(el("div","lbl","Caption"));var c=document.createElement("textarea");c.rows=10;c.value=(ST.art||i.summary||i.title);c.setAttribute("aria-label","Caption");c.addEventListener("input",function(){ST.art=c.value;stSave()});w.appendChild(c);
+  var cc=el("button","btn","Copy caption");cc.type="button";cc.onclick=function(){copy(c.value,cc)};big.appendChild(cc);
+  var ig=el("button","btn p","Copy caption + open Instagram");ig.type="button";ig.onclick=function(){copy(c.value,ig);window.open("https://www.instagram.com/","_blank","noopener")};big.appendChild(ig);w.appendChild(big)}
+}
 function detail(i){
  var d=el("div","detail");
  if(i.summary)d.appendChild(el("p","",i.summary));
@@ -211,6 +280,7 @@ function detail(i){
  var sk=el("button","btn","Stack headline");sk.type="button";sk.onclick=function(){openStack(i.title)};ac.insertBefore(sk,o);
  var pb=promptBox(i),pt=el("button","btn","ChatGPT prompt");pt.type="button";
  pt.onclick=function(){var show=pb.style.display==="none";pb.style.display=show?"block":"none";if(show)copy(pb._ta.value,pt)};ac.appendChild(pt);
+ var ws=el("button","btn p","Write post");ws.type="button";ws.onclick=function(){openStudio(i)};ac.insertBefore(ws,ac.firstChild);
  d.appendChild(ac);d.appendChild(pb);return d}
 function rowEl(i,n,mode){
  var s=i._s,w=el("div","item"+(open===i.id?" open":"")),r=el("button","row");r.type="button";r.setAttribute("aria-expanded",open===i.id);r.style.setProperty("--c",col(s));
