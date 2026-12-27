@@ -235,14 +235,25 @@ function parseAnswer(t){
 function geminiWrite(prompt,key){
  var models=["gemini-flash-latest","gemini-2.5-flash","gemini-3.5-flash"],n=0;
  function go(){var m=models[n];
-  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})}).then(function(r){
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{headline:{type:"STRING"},article:{type:"STRING"}},required:["headline","article"]}}})}).then(function(r){
    if(r.status===404&&n<models.length-1){n++;return go()}
    if(r.status===400||r.status===401||r.status===403)throw new Error("KEY");
    if(r.status===429)throw new Error("LIMIT");
    if(!r.ok)throw new Error("HTTP "+r.status);
    return r.json().then(function(j){var c=j&&j.candidates&&j.candidates[0];return c&&c.content&&c.content.parts?c.content.parts.map(function(x){return x.text||""}).join(""):""})})}
  return go()}
-function openStudio(i){ST.i=i;stLoad();ST.step=0;$("std").classList.add("on");$("std").scrollTop=0;stRender()}
+function geminiImage(prompt,key){
+ var models=["gemini-3.1-flash-image","gemini-2.5-flash-image"],n=0;
+ function go(){return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[n]+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:["TEXT","IMAGE"],imageConfig:{aspectRatio:"3:4"}}})}).then(function(r){
+  if(r.status===404&&n<models.length-1){n++;return go()}
+  if(r.status===401||r.status===403)throw new Error("KEY");
+  if(r.status===429)throw new Error("LIMIT");
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.json().then(function(j){var ps=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[],k;
+   for(k=0;k<ps.length;k++){var d=ps[k].inlineData||ps[k].inline_data;if(d&&d.data){var mt=d.mimeType||d.mime_type||"image/png",bin=atob(d.data),u=new Uint8Array(bin.length),q;for(q=0;q<bin.length;q++)u[q]=bin.charCodeAt(q);return new File([u],"gemini-photo."+(mt.split("/")[1]||"png"),{type:mt})}}
+   throw new Error("NOIMG")})})}
+ return go()}
+function openStudio(i){ST.i=i;stLoad();ST.photo=null;ST.step=0;$("std").classList.add("on");$("std").scrollTop=0;stRender()}
 function stGo(n){ST.step=n;$("std").scrollTop=0;stRender()}
 function stRender(){
  var i=ST.i,root=$("std");root.textContent="";var w=el("div","in");root.appendChild(w);
@@ -270,9 +281,10 @@ function stRender(){
   gw.onclick=function(){
    if(!gk){var v=gi.value.trim();if(v.length<20){gm.textContent="Paste your Gemini key first.";return}gk=v}
    gw.textContent="Writing\u2026";gw.disabled=true;gm.textContent="";
-   geminiWrite(promptText(i)+"\n\nFormat: put the headline alone on the first line, then a blank line, then the article.",gk).then(function(t){
+   geminiWrite(promptText(i)+"\n\nReturn JSON with two keys: headline (the all caps Instagram headline) and article (the article, paragraphs separated by a blank line).",gk).then(function(t){
     try{localStorage.setItem("va_gkey",gk)}catch(e){}
-    if(!fill(t)){gw.textContent="Write it for me";gw.disabled=false;gm.textContent="Gemini sent back nothing. Try again."}
+    var jr=null;try{var jj=JSON.parse(t);if(jj&&jj.headline&&jj.article)jr=jj.headline.trim()+"\n\n"+jj.article.trim()}catch(e){}
+    if(!fill(jr||t)){gw.textContent="Write it for me";gw.disabled=false;gm.textContent="Gemini sent back nothing. Try again."}
    },function(err){gw.textContent="Write it for me";gw.disabled=false;var m=String(err&&err.message||err);
     if(/KEY/.test(m)){gk="";try{localStorage.removeItem("va_gkey")}catch(e){}gshow();m="That key was not accepted. Paste it again."}
     else if(/LIMIT/.test(m))m="Free limit reached for now. Try again in a minute.";
@@ -282,9 +294,25 @@ function stRender(){
   w.appendChild(el("div","lbl","Article (editable)"));var a=document.createElement("textarea");a.rows=9;a.value=ST.art;a.setAttribute("aria-label","Article");a.addEventListener("input",function(){ST.art=a.value;stSave()});w.appendChild(a);
   var nx2=el("button","btn p","Next: Image \u203A");nx2.type="button";nx2.onclick=function(){stGo(2)};big.appendChild(nx2);w.appendChild(big)}
  else if(ST.step===2){
-  w.appendChild(el("div","lbl","Headline for the image"));w.appendChild(el("h3","",head));
-  var bx2=el("div","box");bx2.appendChild(el("p","","Stack the headline, pick your photo, and save the finished image. Then come back here for the caption."));
-  var mk=el("button","btn p","Make the image");mk.type="button";mk.style.cssText="width:100%;justify-content:center;height:50px";mk.onclick=function(){openStack(head)};bx2.appendChild(mk);w.appendChild(bx2);
+  w.appendChild(el("div","lbl","Headline for the image"));w.appendChild(el("h3","",head));if(!ST.head){var nh=el("p","","This is the original headline. Go back to Article and tap Write it for me to get your own.");nh.style.cssText="color:var(--muted);font-size:13px;margin:0 0 4px";w.appendChild(nh)}
+  var bx2=el("div","box");bx2.appendChild(el("p","","Get a 3:4 photo, then stack the headline on it and save the finished image."));
+  var gk2="";try{gk2=localStorage.getItem("va_gkey")||""}catch(e){}
+  var im=el("img","prev");im.alt="Photo preview";im.style.display="none";
+  var msg=el("p","","");msg.style.cssText="margin:8px 0 0;font-size:13px;color:var(--muted)";
+  function showPh(){if(ST.photo){im.src=URL.createObjectURL(ST.photo);im.style.display="block"}}
+  var gg=el("button","btn p","Make a photo with Gemini");gg.type="button";gg.style.cssText="width:100%;justify-content:center;height:50px";
+  gg.onclick=function(){
+   if(!gk2){msg.textContent="Add your Gemini key first. Go back to Article and paste it there.";return}
+   gg.textContent="Making photo\u2026";gg.disabled=true;msg.textContent="";
+   geminiImage("Create a 3:4 photo to accompany this article.\n\n"+(ST.art||i.summary||i.title),gk2).then(function(f){ST.photo=f;showPh();gg.textContent="Make another photo";gg.disabled=false;mk.style.display="flex"},function(err){
+    gg.textContent="Make a photo with Gemini";gg.disabled=false;var m=String(err&&err.message||err);
+    msg.textContent=/LIMIT/.test(m)?"Gemini\u2019s free limit for photos was reached (photos may not be in the free plan). Use your own photo below.":/KEY/.test(m)?"Gemini did not accept the key. Re-enter it on the Article step.":/NOIMG/.test(m)?"Gemini did not return a photo. Try again.":"Could not make a photo ("+m+"). Use your own photo below."})};
+  bx2.appendChild(gg);
+  var up=el("button","btn","Use my own photo");up.type="button";up.style.cssText="width:100%;justify-content:center;height:50px;margin-top:10px";
+  var fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;fi.onchange=function(){if(fi.files&&fi.files[0]){ST.photo=fi.files[0];showPh();msg.textContent="";mk.style.display="flex"}};
+  up.onclick=function(){fi.click()};bx2.appendChild(up);bx2.appendChild(fi);bx2.appendChild(msg);bx2.appendChild(im);w.appendChild(bx2);
+  var mk=el("button","btn p","Stack headline on photo");mk.type="button";mk.style.cssText="width:100%;justify-content:center;height:50px;margin-top:12px;display:none";mk.onclick=function(){openStack(head)};
+  bx2.appendChild(mk);showPh();if(ST.photo)mk.style.display="flex";
   var nx3=el("button","btn p","Next: Post \u203A");nx3.type="button";nx3.onclick=function(){stGo(3)};big.appendChild(nx3);w.appendChild(big)}
  else{
   w.appendChild(el("div","lbl","Caption"));var c=document.createElement("textarea");c.rows=10;c.value=(ST.art||i.summary||i.title);c.setAttribute("aria-label","Caption");c.addEventListener("input",function(){ST.art=c.value;stSave()});w.appendChild(c);
@@ -465,7 +493,7 @@ if(PS.c&&PS.cut&&PS.cp&&PS.rect&&PS.img){var R=PS.rect,k=R.w/PS.img.width;c.draw
 function psOpen(){psLogo();$("pstmsg").textContent="";$("pstim").style.display="none";$("pst").classList.add("on");$("pst").scrollTop=0;psDraw();psHint()}
 function psHint(){$("psth").textContent=PS.img?"Drag to move \u00b7 pinch to zoom \u00b7 touch the circle to move or resize it":"Choose a photo to start"}
 function psSetFile(f){if(!f)return;PS.file=f;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){PS.img=i;PS.sc=1;PS.ox=0;PS.oy=0;PS.cut=null;PS.cp=null;psCutUI();psDraw();psHint();URL.revokeObjectURL(u)};i.onerror=function(){$("pstmsg").textContent="That photo could not be opened."};i.src=u}
-$("stkmk").onclick=function(){skFonts().then(function(){skDraw();psOpen()})};
+$("stkmk").onclick=function(){skFonts().then(function(){skDraw();psOpen();if(typeof ST!=="undefined"&&ST.photo&&PS.file!==ST.photo)psSetFile(ST.photo)})};
 $("pstx").onclick=function(){$("pst").classList.remove("on")};
 $("pstph").onclick=function(){$("pstf").click()};
 $("pstf").onchange=function(){psSetFile(this.files&&this.files[0]);this.value=""};
