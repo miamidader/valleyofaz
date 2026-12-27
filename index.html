@@ -256,15 +256,8 @@ function stRender(){
   var ol=el("a","btn","Open story");ol.href=safe(i.link);ol.target="_blank";ol.rel="noopener";big.appendChild(ol);
   var nx=el("button","btn p","Next: Article \u203A");nx.type="button";nx.onclick=function(){stGo(1)};big.appendChild(nx);w.appendChild(big)}
  else if(ST.step===1){
-  var bx=el("div","box");bx.appendChild(el("p","","Step 1. Your prompt is filled in with this story\u2019s facts. Tap below to copy it and open ChatGPT, then copy ChatGPT\u2019s answer."));
-  var og=el("button","btn p","Copy prompt + open ChatGPT");og.type="button";og.style.cssText="width:100%;justify-content:center;height:50px";
-  og.onclick=function(){var u="https://chatgpt.com/?q="+encodeURIComponent(promptText(i));copy(promptText(i),og);window.open(u,"_blank","noopener")};bx.appendChild(og);w.appendChild(bx);
-  var bp=el("div","box");bp.appendChild(el("p","","Step 2. Come back and paste the answer. The headline and article fill in by themselves."));
-  var pb=el("button","btn","Paste from clipboard");pb.type="button";pb.style.cssText="width:100%;justify-content:center;height:50px";
   function fill(txt){var r=parseAnswer(txt);if(!r)return false;if(r.h)ST.head=r.h;ST.art=r.a;stSave();stRender();return true}
-  pb.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){if(!fill(t))pb.textContent="Clipboard is empty"},function(){pb.textContent="Blocked. Paste into the box below"})}else pb.textContent="Paste into the box below"};bp.appendChild(pb);
-  var pa=document.createElement("textarea");pa.rows=3;pa.placeholder="Or paste ChatGPT\u2019s answer here";pa.setAttribute("aria-label","Paste ChatGPT answer");pa.style.marginTop="10px";pa.addEventListener("input",function(){if(pa.value.trim().length>20)fill(pa.value)});bp.appendChild(pa);w.appendChild(bp);
-  var gb=el("div","box");gb.style.borderColor="var(--accent)";gb.appendChild(el("p","","Free option: Google Gemini writes it right here. No ChatGPT needed."));
+  var gb=el("div","box");gb.style.borderColor="var(--accent)";gb.appendChild(el("p","","Google Gemini writes the headline and article for you. Free."));
   var gk="";try{gk=localStorage.getItem("va_gkey")||""}catch(e){}
   var gm=el("p","","");gm.style.marginTop="8px";
   var gw=el("button","btn p","Write it for me");gw.type="button";gw.style.cssText="width:100%;justify-content:center;height:50px";
@@ -282,9 +275,9 @@ function stRender(){
     if(!fill(t)){gw.textContent="Write it for me";gw.disabled=false;gm.textContent="Gemini sent back nothing. Try again."}
    },function(err){gw.textContent="Write it for me";gw.disabled=false;var m=String(err&&err.message||err);
     if(/KEY/.test(m)){gk="";try{localStorage.removeItem("va_gkey")}catch(e){}gshow();m="That key was not accepted. Paste it again."}
-    else if(/LIMIT/.test(m))m="Free limit reached for now. Try again in a minute, or use ChatGPT below.";
-    else m="Could not reach Gemini ("+m+"). Use ChatGPT below.";gm.textContent=m})};
-  w.insertBefore(gb,bx);
+    else if(/LIMIT/.test(m))m="Free limit reached for now. Try again in a minute.";
+    else m="Could not reach Gemini ("+m+"). Check your connection and try again.";gm.textContent=m})};
+  w.appendChild(gb);
   w.appendChild(el("div","lbl","Headline"));var h=document.createElement("textarea");h.className="hd";h.rows=2;h.value=ST.head;h.placeholder=i.title;h.setAttribute("aria-label","Headline");h.addEventListener("input",function(){ST.head=h.value;stSave()});w.appendChild(h);
   w.appendChild(el("div","lbl","Article (editable)"));var a=document.createElement("textarea");a.rows=9;a.value=ST.art;a.setAttribute("aria-label","Article");a.addEventListener("input",function(){ST.art=a.value;stSave()});w.appendChild(a);
   var nx2=el("button","btn p","Next: Image \u203A");nx2.type="button";nx2.onclick=function(){stGo(2)};big.appendChild(nx2);w.appendChild(big)}
@@ -305,14 +298,8 @@ function detail(i){
  why.forEach(function(x){w.appendChild(el("span","",x))});if(why.length)d.appendChild(w);
  var seen={};seen[(i.source||"").toLowerCase()]=1;var mem=(i.members||[]).filter(function(m){var k=m.source.toLowerCase();if(seen[k])return false;seen[k]=1;return true}).slice(0,6);
  if(mem.length){var a=el("p","also","Also reported by ");mem.forEach(function(m){var l=el("a","",m.source);l.href=safe(m.link);l.target="_blank";l.rel="noopener";a.appendChild(l)});d.appendChild(a)}
- var ac=el("div","acts"),cp=el("button","btn p","Copy headline");cp.type="button";cp.onclick=function(){copy(i.title,cp)};ac.appendChild(cp);
- var o=el("a","btn","Open story");o.href=safe(i.link);o.target="_blank";o.rel="noopener";ac.appendChild(o);
- var cl=el("button","btn","Copy link");cl.type="button";cl.onclick=function(){copy(i.link,cl)};ac.appendChild(cl);
- var sk=el("button","btn","Stack headline");sk.type="button";sk.onclick=function(){openStack(i.title)};ac.insertBefore(sk,o);
- var pb=promptBox(i),pt=el("button","btn","ChatGPT prompt");pt.type="button";
- pt.onclick=function(){var show=pb.style.display==="none";pb.style.display=show?"block":"none";if(show)copy(pb._ta.value,pt)};ac.appendChild(pt);
- var ws=el("button","btn p","Write post");ws.type="button";ws.onclick=function(){openStudio(i)};ac.insertBefore(ws,ac.firstChild);
- d.appendChild(ac);d.appendChild(pb);return d}
+ var ac=el("div","acts"),ws=el("button","btn p","Write post");ws.type="button";ws.style.cssText="flex:1;justify-content:center;height:52px;font-size:16px";ws.onclick=function(){openStudio(i)};ac.appendChild(ws);
+ d.appendChild(ac);return d}
 function rowEl(i,n,mode){
  var s=i._s,w=el("div","item"+(open===i.id?" open":"")),r=el("button","row");r.type="button";r.setAttribute("aria-expanded",open===i.id);r.style.setProperty("--c",col(s));
  if(mode==="age")r.appendChild(el("span","rank age",short(i.latest||i.published)));else r.appendChild(el("span","rank"+(n<=3?" top":""),String(n)));
