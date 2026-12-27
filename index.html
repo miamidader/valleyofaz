@@ -232,27 +232,25 @@ function parseAnswer(t){
  if(parts.length>1&&first.length<160&&first===first.toUpperCase())return{h:first,a:parts.slice(1).join("\n\n").trim()};
  var lines=t.split("\n");if(lines.length>1&&lines[0].length<160&&lines[0]===lines[0].toUpperCase()&&/[A-Z]/.test(lines[0]))return{h:lines[0].trim(),a:lines.slice(1).join("\n").trim()};
  return{h:"",a:t}}
+function gcall(models,gen,key){
+ var mi=0,tries=0,lim=false;
+ function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+ function go(){var m=models[mi];
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(gen)}).then(function(r){
+   if(r.status===401||r.status===403||r.status===400&&mi===0&&tries===0&&false)throw new Error("KEY");
+   if(r.status===400)throw new Error("KEY");
+   if(r.ok)return r.json();
+   if(r.status===429)lim=true;
+   if((r.status===500||r.status===503)&&tries<1){tries++;return wait(1500).then(go)}
+   if([404,429,500,503].indexOf(r.status)>-1){if(mi<models.length-1){mi++;tries=0;return go()}throw new Error(lim?"LIMIT":r.status===503?"BUSY":"HTTP "+r.status)}
+   throw new Error("HTTP "+r.status)})}
+ return go()}
 function geminiWrite(prompt,key){
- var models=["gemini-flash-latest","gemini-2.5-flash","gemini-3.5-flash"],n=0;
- function go(){var m=models[n];
-  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{headline:{type:"STRING"},article:{type:"STRING"}},required:["headline","article"]}}})}).then(function(r){
-   if(r.status===404&&n<models.length-1){n++;return go()}
-   if(r.status===400||r.status===401||r.status===403)throw new Error("KEY");
-   if(r.status===429)throw new Error("LIMIT");
-   if(!r.ok)throw new Error("HTTP "+r.status);
-   return r.json().then(function(j){var c=j&&j.candidates&&j.candidates[0];return c&&c.content&&c.content.parts?c.content.parts.map(function(x){return x.text||""}).join(""):""})})}
- return go()}
+ return gcall(["gemini-flash-latest","gemini-2.5-flash","gemini-flash-lite-latest","gemini-2.5-flash-lite"],{contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{headline:{type:"STRING"},article:{type:"STRING"}},required:["headline","article"]}}},key).then(function(j){var c=j&&j.candidates&&j.candidates[0];return c&&c.content&&c.content.parts?c.content.parts.map(function(x){return x.text||""}).join(""):""})}
 function geminiImage(prompt,key){
- var models=["gemini-3.1-flash-image","gemini-2.5-flash-image"],n=0;
- function go(){return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[n]+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:["TEXT","IMAGE"],imageConfig:{aspectRatio:"3:4"}}})}).then(function(r){
-  if(r.status===404&&n<models.length-1){n++;return go()}
-  if(r.status===401||r.status===403)throw new Error("KEY");
-  if(r.status===429)throw new Error("LIMIT");
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  return r.json().then(function(j){var ps=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[],k;
-   for(k=0;k<ps.length;k++){var d=ps[k].inlineData||ps[k].inline_data;if(d&&d.data){var mt=d.mimeType||d.mime_type||"image/png",bin=atob(d.data),u=new Uint8Array(bin.length),q;for(q=0;q<bin.length;q++)u[q]=bin.charCodeAt(q);return new File([u],"gemini-photo."+(mt.split("/")[1]||"png"),{type:mt})}}
-   throw new Error("NOIMG")})})}
- return go()}
+ return gcall(["gemini-3.1-flash-image","gemini-2.5-flash-image"],{contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:["TEXT","IMAGE"],imageConfig:{aspectRatio:"3:4"}}},key).then(function(j){var ps=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[],k;
+  for(k=0;k<ps.length;k++){var d=ps[k].inlineData||ps[k].inline_data;if(d&&d.data){var mt=d.mimeType||d.mime_type||"image/png",bin=atob(d.data),u=new Uint8Array(bin.length),q;for(q=0;q<bin.length;q++)u[q]=bin.charCodeAt(q);return new File([u],"gemini-photo."+(mt.split("/")[1]||"png"),{type:mt})}}
+  throw new Error("NOIMG")})}
 function openStudio(i){ST.i=i;stLoad();ST.photo=null;ST.step=0;$("std").classList.add("on");$("std").scrollTop=0;stRender()}
 function stGo(n){ST.step=n;$("std").scrollTop=0;stRender()}
 function stRender(){
@@ -288,7 +286,7 @@ function stRender(){
    },function(err){gw.textContent="Write it for me";gw.disabled=false;var m=String(err&&err.message||err);
     if(/KEY/.test(m)){gk="";try{localStorage.removeItem("va_gkey")}catch(e){}gshow();m="That key was not accepted. Paste it again."}
     else if(/LIMIT/.test(m))m="Free limit reached for now. Try again in a minute.";
-    else m="Could not reach Gemini ("+m+"). Check your connection and try again.";gm.textContent=m})};
+    else if(/BUSY/.test(m))m="Google\u2019s servers are busy right now. Wait a minute and tap again.";else m="Could not reach Gemini ("+m+"). Check your connection and try again.";gm.textContent=m})};
   w.appendChild(gb);
   w.appendChild(el("div","lbl","Headline"));var h=document.createElement("textarea");h.className="hd";h.rows=2;h.value=ST.head;h.placeholder=i.title;h.setAttribute("aria-label","Headline");h.addEventListener("input",function(){ST.head=h.value;stSave()});w.appendChild(h);
   w.appendChild(el("div","lbl","Article (editable)"));var a=document.createElement("textarea");a.rows=9;a.value=ST.art;a.setAttribute("aria-label","Article");a.addEventListener("input",function(){ST.art=a.value;stSave()});w.appendChild(a);
@@ -306,7 +304,7 @@ function stRender(){
    gg.textContent="Making photo\u2026";gg.disabled=true;msg.textContent="";
    geminiImage("Create a 3:4 photo to accompany this article.\n\n"+(ST.art||i.summary||i.title),gk2).then(function(f){ST.photo=f;showPh();gg.textContent="Make another photo";gg.disabled=false;mk.style.display="flex"},function(err){
     gg.textContent="Make a photo with Gemini";gg.disabled=false;var m=String(err&&err.message||err);
-    msg.textContent=/LIMIT/.test(m)?"Gemini\u2019s free limit for photos was reached (photos may not be in the free plan). Use your own photo below.":/KEY/.test(m)?"Gemini did not accept the key. Re-enter it on the Article step.":/NOIMG/.test(m)?"Gemini did not return a photo. Try again.":"Could not make a photo ("+m+"). Use your own photo below."})};
+    msg.textContent=/LIMIT/.test(m)?"Gemini\u2019s free limit for photos was reached (photos may not be in the free plan). Use your own photo below.":/KEY/.test(m)?"Gemini did not accept the key. Re-enter it on the Article step.":/NOIMG/.test(m)?"Gemini did not return a photo. Try again.":/BUSY/.test(m)?"Google\u2019s servers are busy right now. Wait a minute and tap again.":"Could not make a photo ("+m+"). Use your own photo below."})};
   bx2.appendChild(gg);
   var up=el("button","btn","Use my own photo");up.type="button";up.style.cssText="width:100%;justify-content:center;height:50px;margin-top:10px";
   var fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;fi.onchange=function(){if(fi.files&&fi.files[0]){ST.photo=fi.files[0];showPh();msg.textContent="";mk.style.display="flex"}};
