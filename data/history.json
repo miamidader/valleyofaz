@@ -1,5 +1,13 @@
 {
- "date": "12-25",
- "label": "Dec 25",
- "items": []
+ "date": "12-28",
+ "label": "Dec 28",
+ "items": [
+  {
+   "kind": "event",
+   "year": 1881,
+   "text": "Virgil Earp is ambushed and wounded on a Tombstone street.",
+   "title": "True West Magazine; Historical Marker Database",
+   "url": "https://truewestmagazine.com/?p=96635"
+  }
+ ]
 }
