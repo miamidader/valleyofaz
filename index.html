@@ -188,7 +188,7 @@ details.info p{color:var(--muted);margin:8px 0 0}
 (function(){
 var HIST=null,DATA=null,view="brief",cat="All",city="All",sort="hot",open=null,limit=40,sheet=false;
 var CATS=["All","Development","Good News","Openings","Government","Community","Sports","Crime & Safety","Roads & Weather"];
-var BRIEF=10;
+var BRIEF=10,GOOD=["Development","Openings","Good News"];
 var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function safe(u){return /^https?:\/\//i.test(u)?u:"#"}
@@ -360,7 +360,7 @@ function renderSheet(){
  var bar=el("div","sbar"),rs=el("button","btn","Reset");rs.type="button";rs.onclick=function(){cat="All";city="All";open=null;limit=40;render()};
  var dn=el("button","btn p","Show stories");dn.type="button";dn.onclick=function(){sheet=false;render();window.scrollTo(0,0)};bar.appendChild(rs);bar.appendChild(dn);sh.appendChild(bar);
  var det=el("details","info"),ok=DATA.feeds.filter(function(x){return x.ok}).length;
- det.appendChild(el("summary","","How scores work and source status \u00B7 app v25"));
+ det.appendChild(el("summary","","How scores work and source status \u00B7 app v26"));
  det.appendChild(el("p","","The 0 to 100 score adds up how many outlets cover the same story, how urgent or high-stakes the wording is, whether it has a strong hook, whether a local outlet reported it, whether a city is named, and how fresh it is. Tap a story to see exactly why it scored what it did."));
  det.appendChild(el("p","","Sources: "+ok+" of "+DATA.feeds.length+" working."));
  DATA.feeds.forEach(function(x){var r=el("div","s");r.appendChild(el("span","",x.name));r.appendChild(el("span",x.ok?"":"bad",x.ok?x.count+" items":"failed"));det.appendChild(r)});
@@ -382,19 +382,18 @@ function render(){
  } else {
   var f=filtered();
   if(view==="brief"){
-   var s=el("div","sec");s.appendChild(el("p","","The "+Math.min(BRIEF,f.length)+" stories most likely to land today"));out.appendChild(s);
+   var s=el("div","sec");s.appendChild(el("p","","The "+Math.min(BRIEF,f.length)+(cat==="All"?" picks, mostly openings, development and good news":" stories most likely to land today")));out.appendChild(s);
    activeTags(out);
    var hi=(HIST&&HIST.items)||[];
    if(hi.length&&cat==="All"&&city==="All"){var t=el("button","teaser");t.type="button";t.appendChild(el("b","","On this day \u00B7 "+HIST.label));t.appendChild(el("span","",hi[0].year+": "+hi[0].text));t.onclick=function(){view="history";render();window.scrollTo(0,0)};out.appendChild(t)}
    f.sort(function(a,b){return b._s-a._s||when(b)-when(a)});
    if(!f.length)out.appendChild(el("div","empty","Nothing here yet. Try Reset in Filters."));
    var shown=f.slice(0,BRIEF);
-   if(cat==="All"&&city==="All"){var want={"Development":3,"Good News":3};
-    Object.keys(want).forEach(function(c){var have=shown.filter(function(i){return i.cat===c}).length;if(have>=want[c])return;
-     f.slice(BRIEF).filter(function(i){return i.cat===c&&hrs(i)<=72}).slice(0,want[c]-have).forEach(function(x){
-      for(var k=shown.length-1;k>=0;k--){if(shown[k].cat!=="Development"&&shown[k].cat!=="Good News"){shown.splice(k,1);break}}
-      shown.push(x)})});
-    shown.sort(function(a,b){return b._s-a._s||when(b)-when(a)})}
+   if(cat==="All"){
+    /* Mostly good news: up to 8 openings, development and positive stories from the last 3 days, then the 2 biggest of everything else. */
+    var up=f.filter(function(i){return GOOD.indexOf(i.cat)>-1&&hrs(i)<=72}),rest=f.filter(function(i){return GOOD.indexOf(i.cat)<0});
+    var top=up.slice(0,BRIEF-2),other=rest.slice(0,BRIEF-top.length);
+    shown=top.concat(other)}
    var l=el("div","list");shown.forEach(function(i,k){l.appendChild(rowEl(i,k+1))});out.appendChild(l);
    if(f.length>BRIEF){var mb=el("button","more","Browse all "+f.length+" stories");mb.type="button";mb.onclick=function(){view="browse";render();window.scrollTo(0,0)};out.appendChild(mb)}
   } else {
