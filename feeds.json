@@ -242,33 +242,305 @@
    "status": "untested"
   },
   {
-   "id": "open-0",
-   "name": "Google News: Openings, restaurants",
-   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "open-0-1",
+   "name": "Google News: Openings, restaurants 1",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Phoenix+OR+Tempe+OR+Avondale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "open-1",
-   "name": "Google News: Openings, bars and breweries",
-   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "open-0-2",
+   "name": "Google News: Openings, restaurants 2",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Mesa+OR+Glendale+OR+Buckeye%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "open-2",
-   "name": "Google News: Openings, stores and retail",
-   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "open-0-3",
+   "name": "Google News: Openings, restaurants 3",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Chandler+OR+Peoria+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "open-3",
-   "name": "Google News: Openings, buildings and development",
-   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "open-0-4",
+   "name": "Google News: Openings, restaurants 4",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Gilbert+OR+Surprise%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-0-5",
+   "name": "Google News: Openings, restaurants 5",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28restaurant+OR+cafe+OR+bakery+OR+coffee+OR+eatery%29+%28Scottsdale+OR+Goodyear%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1-1",
+   "name": "Google News: Openings, bars and breweries 1",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Phoenix+OR+Peoria%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1-2",
+   "name": "Google News: Openings, bars and breweries 2",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Mesa+OR+Surprise%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1-3",
+   "name": "Google News: Openings, bars and breweries 3",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Chandler+OR+Goodyear%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1-4",
+   "name": "Google News: Openings, bars and breweries 4",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Gilbert+OR+Avondale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1-5",
+   "name": "Google News: Openings, bars and breweries 5",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Scottsdale+OR+Buckeye%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1-6",
+   "name": "Google News: Openings, bars and breweries 6",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Tempe+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-1-7",
+   "name": "Google News: Openings, bars and breweries 7",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22opens%22%29+%28bar+OR+cocktail+OR+taproom+OR+brewery+OR+lounge+OR+nightclub%29+%28Glendale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-1",
+   "name": "Google News: Openings, stores and retail 1",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Phoenix%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-2",
+   "name": "Google News: Openings, stores and retail 2",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Mesa%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-3",
+   "name": "Google News: Openings, stores and retail 3",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Chandler%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-4",
+   "name": "Google News: Openings, stores and retail 4",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Gilbert%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-5",
+   "name": "Google News: Openings, stores and retail 5",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Scottsdale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-6",
+   "name": "Google News: Openings, stores and retail 6",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Tempe%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-7",
+   "name": "Google News: Openings, stores and retail 7",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Glendale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-8",
+   "name": "Google News: Openings, stores and retail 8",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Peoria%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-9",
+   "name": "Google News: Openings, stores and retail 9",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Surprise%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-10",
+   "name": "Google News: Openings, stores and retail 10",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Goodyear%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-11",
+   "name": "Google News: Openings, stores and retail 11",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Avondale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-12",
+   "name": "Google News: Openings, stores and retail 12",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28Buckeye%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-2-13",
+   "name": "Google News: Openings, stores and retail 13",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22opening+soon%22+OR+%22grand+opening%22+OR+%22coming+soon%22+OR+%22first+Arizona+location%22+OR+%22opens%22%29+%28store+OR+shop+OR+boutique+OR+retail+OR+mall%29+%28%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-1",
+   "name": "Google News: Openings, buildings and development 1",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Phoenix%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-2",
+   "name": "Google News: Openings, buildings and development 2",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Mesa%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-3",
+   "name": "Google News: Openings, buildings and development 3",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Chandler%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-4",
+   "name": "Google News: Openings, buildings and development 4",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Gilbert%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-5",
+   "name": "Google News: Openings, buildings and development 5",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Scottsdale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-6",
+   "name": "Google News: Openings, buildings and development 6",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Tempe%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-7",
+   "name": "Google News: Openings, buildings and development 7",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Glendale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-8",
+   "name": "Google News: Openings, buildings and development 8",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Peoria%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-9",
+   "name": "Google News: Openings, buildings and development 9",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Surprise%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-10",
+   "name": "Google News: Openings, buildings and development 10",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Goodyear%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-11",
+   "name": "Google News: Openings, buildings and development 11",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Avondale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-12",
+   "name": "Google News: Openings, buildings and development 12",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28Buckeye%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-3-13",
+   "name": "Google News: Openings, buildings and development 13",
+   "url": "https://news.google.com/rss/search?q=%28%22breaks+ground%22+OR+groundbreaking+OR+%22ribbon+cutting%22+OR+%22opening+soon%22+OR+%22now+open%22+OR+%22coming+soon%22%29+%28hotel+OR+tower+OR+development+OR+building+OR+apartments+OR+%22mixed-use%22%29+%28%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -822,9 +1094,18 @@
    "status": "untested"
   },
   {
-   "id": "topic-crime",
-   "name": "Topic: Crime and courts",
-   "url": "https://news.google.com/rss/search?q=%28arrested+OR+shooting+OR+killed+OR+%22pleaded+guilty%22+OR+sentenced+OR+charged+OR+indicted%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "id": "topic-crime-1",
+   "name": "Topic: Crime and courts 1",
+   "url": "https://news.google.com/rss/search?q=%28arrested+OR+shooting+OR+killed+OR+%22pleaded+guilty%22+OR+sentenced+OR+charged+OR+indicted%29+%28Phoenix+OR+Chandler+OR+Scottsdale+OR+Glendale+OR+Surprise+OR+Avondale+OR+%22Queen+Creek%22%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-crime-2",
+   "name": "Topic: Crime and courts 2",
+   "url": "https://news.google.com/rss/search?q=%28arrested+OR+shooting+OR+killed+OR+%22pleaded+guilty%22+OR+sentenced+OR+charged+OR+indicted%29+%28Mesa+OR+Gilbert+OR+Tempe+OR+Peoria+OR+Goodyear+OR+Buckeye%29+Arizona+when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "statewide": true,
    "enabled": true,
@@ -849,27 +1130,63 @@
    "status": "untested"
   },
   {
-   "id": "topic-viral",
-   "name": "Topic: Viral and trending",
-   "url": "https://news.google.com/rss/search?q=%28viral+OR+TikTok+OR+%22went+viral%22+OR+%22social+media%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "id": "topic-viral-1",
+   "name": "Topic: Viral and trending 1",
+   "url": "https://news.google.com/rss/search?q=%28viral+OR+TikTok+OR+%22went+viral%22+OR+%22social+media%22%29+%28Phoenix+OR+Chandler+OR+Scottsdale+OR+Glendale+OR+Surprise+OR+Avondale+OR+%22Queen+Creek%22%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "statewide": true,
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "topic-restaurants",
-   "name": "Topic: Restaurants and food openings",
-   "url": "https://news.google.com/rss/search?q=%28restaurant+OR+cafe+OR+bakery+OR+%22food+truck%22+OR+chef%29+%28opens+OR+opening+OR+closing+OR+closes+OR+%22new+location%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "topic-viral-2",
+   "name": "Topic: Viral and trending 2",
+   "url": "https://news.google.com/rss/search?q=%28viral+OR+TikTok+OR+%22went+viral%22+OR+%22social+media%22%29+%28Mesa+OR+Gilbert+OR+Tempe+OR+Peoria+OR+Goodyear+OR+Buckeye%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "statewide": true,
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "topic-health",
-   "name": "Topic: Health and hospitals",
-   "url": "https://news.google.com/rss/search?q=%28hospital+OR+measles+OR+outbreak+OR+%22Banner+Health%22+OR+HonorHealth+OR+%22Phoenix+Children%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "id": "topic-restaurants-1",
+   "name": "Topic: Restaurants and food openings 1",
+   "url": "https://news.google.com/rss/search?q=%28restaurant+OR+cafe+OR+bakery+OR+%22food+truck%22+OR+chef%29+%28opens+OR+opening+OR+closing+OR+closes+OR+%22new+location%22%29+%28Phoenix+OR+Gilbert+OR+Glendale+OR+Goodyear+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-restaurants-2",
+   "name": "Topic: Restaurants and food openings 2",
+   "url": "https://news.google.com/rss/search?q=%28restaurant+OR+cafe+OR+bakery+OR+%22food+truck%22+OR+chef%29+%28opens+OR+opening+OR+closing+OR+closes+OR+%22new+location%22%29+%28Mesa+OR+Scottsdale+OR+Peoria+OR+Avondale%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-restaurants-3",
+   "name": "Topic: Restaurants and food openings 3",
+   "url": "https://news.google.com/rss/search?q=%28restaurant+OR+cafe+OR+bakery+OR+%22food+truck%22+OR+chef%29+%28opens+OR+opening+OR+closing+OR+closes+OR+%22new+location%22%29+%28Chandler+OR+Tempe+OR+Surprise+OR+Buckeye%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-health-1",
+   "name": "Topic: Health and hospitals 1",
+   "url": "https://news.google.com/rss/search?q=%28hospital+OR+measles+OR+outbreak+OR+%22Banner+Health%22+OR+HonorHealth+OR+%22Phoenix+Children%22%29+%28Phoenix+OR+Chandler+OR+Scottsdale+OR+Glendale+OR+Surprise+OR+Avondale+OR+%22Queen+Creek%22%29+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-health-2",
+   "name": "Topic: Health and hospitals 2",
+   "url": "https://news.google.com/rss/search?q=%28hospital+OR+measles+OR+outbreak+OR+%22Banner+Health%22+OR+HonorHealth+OR+%22Phoenix+Children%22%29+%28Mesa+OR+Gilbert+OR+Tempe+OR+Peoria+OR+Goodyear+OR+Buckeye%29+when%3A3d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "statewide": true,
    "enabled": true,
@@ -885,9 +1202,18 @@
    "status": "untested"
   },
   {
-   "id": "topic-realestate",
-   "name": "Topic: Real estate and development",
-   "url": "https://news.google.com/rss/search?q=%28development+OR+rezoning+OR+%22new+apartments%22+OR+%22mixed-use%22+OR+%22data+center%22+OR+%22groundbreaking%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "topic-realestate-1",
+   "name": "Topic: Real estate and development 1",
+   "url": "https://news.google.com/rss/search?q=%28development+OR+rezoning+OR+%22new+apartments%22+OR+%22mixed-use%22+OR+%22data+center%22+OR+%22groundbreaking%22%29+%28Phoenix+OR+Chandler+OR+Scottsdale+OR+Glendale+OR+Surprise+OR+Avondale+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "statewide": true,
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "topic-realestate-2",
+   "name": "Topic: Real estate and development 2",
+   "url": "https://news.google.com/rss/search?q=%28development+OR+rezoning+OR+%22new+apartments%22+OR+%22mixed-use%22+OR+%22data+center%22+OR+%22groundbreaking%22%29+%28Mesa+OR+Gilbert+OR+Tempe+OR+Peoria+OR+Goodyear+OR+Buckeye%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "statewide": true,
    "enabled": true,
@@ -912,41 +1238,169 @@
    "status": "untested"
   },
   {
-   "id": "dev-0",
-   "name": "Google News: City development, approvals and plans",
-   "url": "https://news.google.com/rss/search?q=%28council+OR+planning%29+%28approves+OR+approved+OR+plans+OR+proposed%29+%28development+OR+housing+OR+%22mixed-use%22+OR+park+OR+library+OR+campus%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "dev-0-1",
+   "name": "Google News: City development, approvals and plans 1",
+   "url": "https://news.google.com/rss/search?q=%28council+OR+planning%29+%28approves+OR+approved+OR+plans+OR+proposed%29+%28development+OR+housing+OR+%22mixed-use%22+OR+park+OR+library+OR+campus%29+%28Phoenix+OR+Scottsdale+OR+Surprise+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "dev-1",
-   "name": "Google News: Construction, jobs and new investment",
-   "url": "https://news.google.com/rss/search?q=%28construction+OR+%22new+plant%22+OR+%22new+headquarters%22+OR+expansion+OR+investment+OR+%22new+jobs%22%29+%28development+OR+facility+OR+campus+OR+factory%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "dev-0-2",
+   "name": "Google News: City development, approvals and plans 2",
+   "url": "https://news.google.com/rss/search?q=%28council+OR+planning%29+%28approves+OR+approved+OR+plans+OR+proposed%29+%28development+OR+housing+OR+%22mixed-use%22+OR+park+OR+library+OR+campus%29+%28Mesa+OR+Tempe+OR+Goodyear%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "dev-2",
-   "name": "Google News: Infrastructure, parks and transit projects",
-   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "dev-0-3",
+   "name": "Google News: City development, approvals and plans 3",
+   "url": "https://news.google.com/rss/search?q=%28council+OR+planning%29+%28approves+OR+approved+OR+plans+OR+proposed%29+%28development+OR+housing+OR+%22mixed-use%22+OR+park+OR+library+OR+campus%29+%28Chandler+OR+Glendale+OR+Avondale%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "good-0",
-   "name": "Google News: Good news and giving back",
-   "url": "https://news.google.com/rss/search?q=%28donates+OR+donation+OR+volunteers+OR+%22toy+drive%22+OR+%22food+drive%22+OR+fundraiser+OR+%22surprises%22+OR+%22reunited%22+OR+%22honored%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "id": "dev-0-4",
+   "name": "Google News: City development, approvals and plans 4",
+   "url": "https://news.google.com/rss/search?q=%28council+OR+planning%29+%28approves+OR+approved+OR+plans+OR+proposed%29+%28development+OR+housing+OR+%22mixed-use%22+OR+park+OR+library+OR+campus%29+%28Gilbert+OR+Peoria+OR+Buckeye%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "good-1",
-   "name": "Google News: Awards, milestones and best-of lists",
-   "url": "https://news.google.com/rss/search?q=%28award+OR+milestone+OR+%22named+best%22+OR+ranked+OR+%22top+10%22+OR+celebrates+OR+scholarship+OR+graduates%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "dev-1-1",
+   "name": "Google News: Construction, jobs and new investment 1",
+   "url": "https://news.google.com/rss/search?q=%28construction+OR+%22new+plant%22+OR+%22new+headquarters%22+OR+expansion+OR+investment+OR+%22new+jobs%22%29+%28development+OR+facility+OR+campus+OR+factory%29+%28Phoenix+OR+Scottsdale+OR+Surprise+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-1-2",
+   "name": "Google News: Construction, jobs and new investment 2",
+   "url": "https://news.google.com/rss/search?q=%28construction+OR+%22new+plant%22+OR+%22new+headquarters%22+OR+expansion+OR+investment+OR+%22new+jobs%22%29+%28development+OR+facility+OR+campus+OR+factory%29+%28Mesa+OR+Tempe+OR+Goodyear%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-1-3",
+   "name": "Google News: Construction, jobs and new investment 3",
+   "url": "https://news.google.com/rss/search?q=%28construction+OR+%22new+plant%22+OR+%22new+headquarters%22+OR+expansion+OR+investment+OR+%22new+jobs%22%29+%28development+OR+facility+OR+campus+OR+factory%29+%28Chandler+OR+Glendale+OR+Avondale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-1-4",
+   "name": "Google News: Construction, jobs and new investment 4",
+   "url": "https://news.google.com/rss/search?q=%28construction+OR+%22new+plant%22+OR+%22new+headquarters%22+OR+expansion+OR+investment+OR+%22new+jobs%22%29+%28development+OR+facility+OR+campus+OR+factory%29+%28Gilbert+OR+Peoria+OR+Buckeye%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2-1",
+   "name": "Google News: Infrastructure, parks and transit projects 1",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Phoenix+OR+Peoria%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2-2",
+   "name": "Google News: Infrastructure, parks and transit projects 2",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Mesa+OR+Surprise%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2-3",
+   "name": "Google News: Infrastructure, parks and transit projects 3",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Chandler+OR+Goodyear%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2-4",
+   "name": "Google News: Infrastructure, parks and transit projects 4",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Gilbert+OR+Avondale%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2-5",
+   "name": "Google News: Infrastructure, parks and transit projects 5",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Scottsdale+OR+Buckeye%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2-6",
+   "name": "Google News: Infrastructure, parks and transit projects 6",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Tempe+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-2-7",
+   "name": "Google News: Infrastructure, parks and transit projects 7",
+   "url": "https://news.google.com/rss/search?q=%28%22light+rail%22+OR+streetcar+OR+%22new+park%22+OR+%22new+library%22+OR+%22new+station%22+OR+%22road+project%22+OR+%22water+project%22%29+%28opens+OR+approved+OR+funding+OR+construction%29+%28Glendale%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-0-1",
+   "name": "Google News: Good news and giving back 1",
+   "url": "https://news.google.com/rss/search?q=%28donates+OR+donation+OR+volunteers+OR+%22toy+drive%22+OR+%22food+drive%22+OR+fundraiser+OR+%22surprises%22+OR+%22reunited%22+OR+%22honored%22%29+%28Phoenix+OR+Gilbert+OR+Glendale+OR+Goodyear+OR+%22Queen+Creek%22%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-0-2",
+   "name": "Google News: Good news and giving back 2",
+   "url": "https://news.google.com/rss/search?q=%28donates+OR+donation+OR+volunteers+OR+%22toy+drive%22+OR+%22food+drive%22+OR+fundraiser+OR+%22surprises%22+OR+%22reunited%22+OR+%22honored%22%29+%28Mesa+OR+Scottsdale+OR+Peoria+OR+Avondale%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-0-3",
+   "name": "Google News: Good news and giving back 3",
+   "url": "https://news.google.com/rss/search?q=%28donates+OR+donation+OR+volunteers+OR+%22toy+drive%22+OR+%22food+drive%22+OR+fundraiser+OR+%22surprises%22+OR+%22reunited%22+OR+%22honored%22%29+%28Chandler+OR+Tempe+OR+Surprise+OR+Buckeye%29+Arizona+when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-1-1",
+   "name": "Google News: Awards, milestones and best-of lists 1",
+   "url": "https://news.google.com/rss/search?q=%28award+OR+milestone+OR+%22named+best%22+OR+ranked+OR+%22top+10%22+OR+celebrates+OR+scholarship+OR+graduates%29+%28Phoenix+OR+Gilbert+OR+Glendale+OR+Goodyear+OR+%22Queen+Creek%22%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-1-2",
+   "name": "Google News: Awards, milestones and best-of lists 2",
+   "url": "https://news.google.com/rss/search?q=%28award+OR+milestone+OR+%22named+best%22+OR+ranked+OR+%22top+10%22+OR+celebrates+OR+scholarship+OR+graduates%29+%28Mesa+OR+Scottsdale+OR+Peoria+OR+Avondale%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "good-1-3",
+   "name": "Google News: Awards, milestones and best-of lists 3",
+   "url": "https://news.google.com/rss/search?q=%28award+OR+milestone+OR+%22named+best%22+OR+ranked+OR+%22top+10%22+OR+celebrates+OR+scholarship+OR+graduates%29+%28Chandler+OR+Tempe+OR+Surprise+OR+Buckeye%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
@@ -992,17 +1446,268 @@
    "status": "untested"
   },
   {
-   "id": "dev-8",
-   "name": "Google News: Council votes on projects",
-   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "dev-8-1",
+   "name": "Google News: Council votes on projects 1",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Phoenix%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
   },
   {
-   "id": "dev-9",
-   "name": "Outlet: Axios Phoenix and Mesa development",
-   "url": "https://news.google.com/rss/search?q=site%3Aaxios.com%2Flocal+%28Phoenix+OR+Mesa+OR+Chandler+OR+Gilbert+OR+Scottsdale+OR+Tempe+OR+Glendale+OR+Peoria+OR+Surprise+OR+Goodyear+OR+Avondale+OR+Buckeye+OR+%22Queen+Creek%22%29+%28development+OR+housing+OR+rezoning+OR+construction%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "id": "dev-8-2",
+   "name": "Google News: Council votes on projects 2",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Mesa%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-3",
+   "name": "Google News: Council votes on projects 3",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Chandler%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-4",
+   "name": "Google News: Council votes on projects 4",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Gilbert%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-5",
+   "name": "Google News: Council votes on projects 5",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Scottsdale%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-6",
+   "name": "Google News: Council votes on projects 6",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Tempe%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-7",
+   "name": "Google News: Council votes on projects 7",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Glendale%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-8",
+   "name": "Google News: Council votes on projects 8",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Peoria%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-9",
+   "name": "Google News: Council votes on projects 9",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Surprise%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-10",
+   "name": "Google News: Council votes on projects 10",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Goodyear%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-11",
+   "name": "Google News: Council votes on projects 11",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Avondale%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-12",
+   "name": "Google News: Council votes on projects 12",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28Buckeye%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-8-13",
+   "name": "Google News: Council votes on projects 13",
+   "url": "https://news.google.com/rss/search?q=%28%22City+Council%22+OR+%22Town+Council%22%29+%28approves+OR+approved+OR+votes+OR+unanimously%29+%28rezoning+OR+%22development+agreement%22+OR+%22site+plan%22+OR+%22general+plan%22+OR+%22new+homes%22+OR+%22new+park%22%29+%28%22Queen+Creek%22%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-9-1",
+   "name": "Outlet: Axios Phoenix and Mesa development 1",
+   "url": "https://news.google.com/rss/search?q=site%3Aaxios.com%2Flocal+%28Phoenix+OR+Chandler+OR+Scottsdale+OR+Glendale+OR+Surprise+OR+Avondale+OR+%22Queen+Creek%22%29+%28development+OR+housing+OR+rezoning+OR+construction%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-9-2",
+   "name": "Outlet: Axios Phoenix and Mesa development 2",
+   "url": "https://news.google.com/rss/search?q=site%3Aaxios.com%2Flocal+%28Mesa+OR+Gilbert+OR+Tempe+OR+Peoria+OR+Goodyear+OR+Buckeye%29+%28development+OR+housing+OR+rezoning+OR+construction%29+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-whatnow",
+   "name": "Outlet: What Now Phoenix",
+   "url": "https://news.google.com/rss/search?q=site%3Awhatnow.com%2Fphoenix+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-newloc",
+   "name": "Outlet: Now open and coming soon, East Valley",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22coming+soon%22%29+%28Mesa+OR+Chandler+OR+Gilbert+OR+Tempe%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "open-west",
+   "name": "Outlet: Now open and coming soon, West Valley",
+   "url": "https://news.google.com/rss/search?q=%28%22now+open%22+OR+%22coming+soon%22%29+%28Glendale+OR+Peoria+OR+Goodyear+OR+Buckeye%29+Arizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "dev-dtphx",
+   "name": "Outlet: Downtown Phoenix Inc",
+   "url": "https://news.google.com/rss/search?q=site%3Adtphx.org+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Phoenix"
+  },
+  {
+   "id": "dev-peoriagov",
+   "name": "Outlet: City of Peoria",
+   "url": "https://news.google.com/rss/search?q=site%3Apeoriaaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Peoria"
+  },
+  {
+   "id": "dev-surprisegov",
+   "name": "Outlet: City of Surprise",
+   "url": "https://news.google.com/rss/search?q=site%3Asurpriseaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Surprise"
+  },
+  {
+   "id": "dev-goodyeargov",
+   "name": "Outlet: City of Goodyear",
+   "url": "https://news.google.com/rss/search?q=site%3Agoodyearaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Goodyear"
+  },
+  {
+   "id": "dev-buckeyegov",
+   "name": "Outlet: City of Buckeye",
+   "url": "https://news.google.com/rss/search?q=site%3Abuckeyeaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Buckeye"
+  },
+  {
+   "id": "dev-avondalegov",
+   "name": "Outlet: City of Avondale",
+   "url": "https://news.google.com/rss/search?q=site%3Aavondaleaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Avondale"
+  },
+  {
+   "id": "dev-qcgov",
+   "name": "Outlet: Town of Queen Creek",
+   "url": "https://news.google.com/rss/search?q=site%3Aqueencreekaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Queen Creek"
+  },
+  {
+   "id": "dev-glendalegov",
+   "name": "Outlet: City of Glendale (.gov)",
+   "url": "https://news.google.com/rss/search?q=site%3Aglendaleaz.gov+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Glendale"
+  },
+  {
+   "id": "site-qctrib",
+   "name": "Outlet: Queen Creek Tribune",
+   "url": "https://news.google.com/rss/search?q=site%3Aqueencreektribune.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Queen Creek"
+  },
+  {
+   "id": "site-gsn",
+   "name": "Outlet: Gilbert Sun News",
+   "url": "https://news.google.com/rss/search?q=site%3Agilbertsunnews.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Gilbert"
+  },
+  {
+   "id": "site-fhtimes",
+   "name": "Outlet: Fountain Hills Times",
+   "url": "https://news.google.com/rss/search?q=site%3Afhtimes.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested",
+   "city": "Fountain Hills"
+  },
+  {
+   "id": "site-patch",
+   "name": "Outlet: Patch Arizona",
+   "url": "https://news.google.com/rss/search?q=site%3Apatch.com%2Farizona+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-azfoothills",
+   "name": "Outlet: Arizona Foothills Magazine",
+   "url": "https://news.google.com/rss/search?q=site%3Aarizonafoothillsmagazine.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
+   "group": "News search",
+   "enabled": true,
+   "status": "untested"
+  },
+  {
+   "id": "site-frontdoors",
+   "name": "Outlet: Frontdoors Media (community good news)",
+   "url": "https://news.google.com/rss/search?q=site%3Afrontdoorsmedia.com+when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "group": "News search",
    "enabled": true,
    "status": "untested"
