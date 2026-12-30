@@ -1,13 +1,13 @@
 {
- "date": "12-28",
- "label": "Dec 28",
+ "date": "12-30",
+ "label": "Dec 30",
  "items": [
   {
    "kind": "event",
-   "year": 1881,
-   "text": "Virgil Earp is ambushed and wounded on a Tombstone street.",
-   "title": "True West Magazine; Historical Marker Database",
-   "url": "https://truewestmagazine.com/?p=96635"
+   "year": 1853,
+   "text": "Gadsden Purchase: The United States buys land from Mexico to facilitate railroad building in the Southwest.",
+   "title": "Gadsden Purchase",
+   "url": "https://en.wikipedia.org/wiki/Gadsden_Purchase"
   }
  ]
 }
